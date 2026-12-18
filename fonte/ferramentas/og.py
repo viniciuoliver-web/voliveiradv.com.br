@@ -1,7 +1,7 @@
 """Gera a imagem de compartilhamento (1200x630) de uma edição.
 
-Uso: python3 fonte/ferramentas/og.py <slug> <foto> [--x PIXELS --y PIXELS]
-Lê título, número e og_subtitulo de fonte/edicoes.json e grava
+Uso: python3 fonte/ferramentas/og.py <slug> <foto> [--x PIXELS --y PIXELS] [--en]
+Lê título, número e og_subtitulo de fonte/edicoes.json (ou de fonte/edicoes_en.json, com --en) e grava
 docs/assets/img/<og_imagem>. A foto ocupa a metade direita (recorte 560x630).
 Requer Playwright com Chromium (PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers).
 """
@@ -16,7 +16,10 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parents[2]
 slug, foto = sys.argv[1], sys.argv[2]
 arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
-e = next(x for x in json.loads((RAIZ / "fonte/edicoes.json").read_text(encoding="utf-8")) if x["slug"] == slug)
+EN = "--en" in sys.argv
+fonte_json = "fonte/edicoes_en.json" if EN else "fonte/edicoes.json"
+e = next(x for x in json.loads((RAIZ / fonte_json).read_text(encoding="utf-8")) if x["slug"] == slug)
+num = "No." if EN else "Nº"
 
 im = Image.open(foto).convert("L")
 if im.width > 1080:
@@ -36,7 +39,7 @@ h1{{font:800 66px/1.03 Inter;letter-spacing:-2.4px;margin:0}}
 p{{font:500 25px/1.35 Inter;color:#4a4a4a;margin:18px 0 0}}
 .f{{font:600 17px/1 Inter;color:#5c5c5c;padding-top:16px;border-top:1px solid #ddd}}
 .ph{{background:url(data:image/jpeg;base64,{photo}) center/cover}}</style></head><body>
-<div class="c"><div class="t"><div class="m"><b>VMO</b><span>The Business Letter · Nº {e['numero']}</span></div>
+<div class="c"><div class="t"><div class="m"><b>VMO</b><span>The Business Letter · {num} {e['numero']}</span></div>
 <div><h1>{e['titulo_html']}</h1><p>{e['og_subtitulo']}</p></div>
 <div class="f">voliveiradv.com.br</div></div><div class="ph"></div></div></body></html>"""
 
