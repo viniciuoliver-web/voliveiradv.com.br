@@ -223,13 +223,13 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .g3 b{font-size:23px;line-height:1.22;letter-spacing:-.02em;color:var(--azul)}
 .g3 span{color:var(--mut);font-size:16.5px;margin:12px 0 18px}
 .g3 i{font-style:normal;font-weight:650;color:var(--larx);margin-top:auto}
-.lado{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:start}
+.lado{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(32px,6vw,92px);align-items:start}
 .lado>*{margin:0}
 .at{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;list-style:none;padding:0;margin:0}
 .at li{margin:0;padding:0}.at b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:var(--azul)}
 .at span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
 .sobre p{margin:0 0 16px}.sobre .lead{color:var(--azul);font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
-.eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:start}.eu figure{margin:0}.eu img{width:100%;max-width:260px;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:6px}.eu h2{margin:0 0 22px}
+.eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:center}.eu figure{margin:0}.eu img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.eu h2{margin:0 0 22px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
 .g2 .card{display:block;border:0;padding:0}.g2 .card img{border-radius:6px}.g2 .card>div{margin-top:18px}.card .go{color:var(--larx)}
 .faixa .acts{margin-top:32px}
@@ -241,7 +241,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
 @media(max-width:999px){.toc{display:none}}
 @media(max-width:860px){.hero,.lado,.duas,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:320px}}
-@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:170px}.foto{padding:0 16px 16px 0}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
 """
 
 ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": MARCA, "url": f"{BASE}/",
@@ -655,7 +655,7 @@ def inicio():
 </div>
 <section class="faixa"><h2>Quando a operação trava</h2><div class="g3">{guias}</div></section>
 <section class="faixa lado"><h2>Onde eu atuo</h2><ul class="at">{atua}</ul></section>
-<section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1276" alt="Vinicius de Oliveira conversando, gesticulando com as mãos" decoding="async"></picture></figure><div class="sobre"><h2>Sobre</h2>{SOBRE}</div></section>
+<section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1375" alt="Vinicius de Oliveira, de terno, sorrindo e acenando em uma escadaria" decoding="async"></picture></figure><div class="sobre"><h2>Sobre</h2>{SOBRE}</div></section>
 <section class="faixa"><h2>The Business Letter</h2><div class="g2">{cards}</div>
 <div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>{inscricao(0)}</section>
 <div class="faixa duas">{triagem("geral")}</div>
