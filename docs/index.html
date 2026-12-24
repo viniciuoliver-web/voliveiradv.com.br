@@ -170,6 +170,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .at span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
 .sobre p{margin:0 0 16px}.sobre .lead{color:var(--azul);font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
 .eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:center}.eu figure{margin:0}.eu img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.eu h2{margin:0 0 22px}
+.fc{width:100%;max-width:340px;border-radius:6px;margin-top:26px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
 .g2 .card{display:block;border:0;padding:0}.g2 .card img{border-radius:6px}.g2 .card>div{margin-top:18px}.card .go{color:var(--larx)}
 .faixa .acts{margin-top:32px}
@@ -181,7 +182,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
 @media(max-width:999px){.toc{display:none}}
 @media(max-width:860px){.hero,.lado,.duas,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:320px}}
-@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.fc{max-width:200px;margin-top:18px}.foto{padding:0 16px 16px 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voliveiradv.com.br/#org", "name": "VMO Advocacia", "url": "https://voliveiradv.com.br/", "logo": {"@type": "ImageObject", "url": "https://voliveiradv.com.br/assets/img/vmo-logo.png", "width": 512, "height": 512}, "founder": {"@id": "https://voliveiradv.com.br/#vinicius"}}, {"@type": "Person", "@id": "https://voliveiradv.com.br/#vinicius", "name": "Vinicius de Oliveira", "jobTitle": "Advogado", "description": "Advogado inscrito na OAB/MG sob o nº 219.408", "worksFor": {"@id": "https://voliveiradv.com.br/#org"}, "address": {"@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/vinicius.deoliver/"]}, {"@type": "WebSite", "@id": "https://voliveiradv.com.br/#site", "name": "VMO Advocacia", "url": "https://voliveiradv.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://voliveiradv.com.br/#org"}}]}</script>
 </head>
@@ -216,7 +217,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 <div class="faixa duas"><section class="sub" id="contato" aria-labelledby="ct-t">
 <div><h2 id="ct-t">Conte o essencial do seu caso.</h2>
 <p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
-<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: (31) 99202-9293.</p></div>
+<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: (31) 99202-9293.</p><picture><source type="image/webp" srcset="assets/img/vinicius-contato.webp"><img class="fc" src="assets/img/vinicius-contato.jpg" width="900" height="900" alt="Vinicius de Oliveira conversando, gesticulando com as mãos" loading="lazy" decoding="async"></picture></div>
 <form class="subf" method="GET" action="https://wa.me/5531992029293" data-tri="Contato pelo site">
 <div><label class="lb" for="t1">Assunto</label><select id="t1" data-q="Assunto:"><option value="">Selecione</option><option>Saldo ou conta bloqueada</option><option>Contratos e parcerias</option><option>Sócios e estrutura societária</option><option>Trabalhista</option><option>Consumidor e reputação</option><option>Acompanhamento jurídico mensal</option><option>Outro</option></select></div><div><label class="lb" for="t2">Em uma frase, o que está acontecendo?</label><input class="tx" id="t2" type="text" maxlength="160" data-q="Em uma frase, o que está acontecendo?" autocomplete="off" required></div><div><label class="lb" for="t3">Faturamento mensal da empresa</label><select id="t3" data-q="Faturamento mensal da empresa:"><option value="">Selecione</option><option>Até R$ 20 mil</option><option>De R$ 20 mil a R$ 100 mil</option><option>De R$ 100 mil a R$ 500 mil</option><option>Acima de R$ 500 mil</option></select></div>
 <button class="btn p" type="submit">Abrir no WhatsApp</button>

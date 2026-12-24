@@ -230,6 +230,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .at span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
 .sobre p{margin:0 0 16px}.sobre .lead{color:var(--azul);font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
 .eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:center}.eu figure{margin:0}.eu img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.eu h2{margin:0 0 22px}
+.fc{width:100%;max-width:340px;border-radius:6px;margin-top:26px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
 .g2 .card{display:block;border:0;padding:0}.g2 .card img{border-radius:6px}.g2 .card>div{margin-top:18px}.card .go{color:var(--larx)}
 .faixa .acts{margin-top:32px}
@@ -241,7 +242,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
 @media(max-width:999px){.toc{display:none}}
 @media(max-width:860px){.hero,.lado,.duas,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:320px}}
-@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.fc{max-width:200px;margin-top:18px}.foto{padding:0 16px 16px 0}}
 """
 
 ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": MARCA, "url": f"{BASE}/",
@@ -409,7 +410,7 @@ location.href=f.action+'?text='+encodeURIComponent(t.join('\\n'))})});
 </script>"""
 
 
-def triagem(tipo):
+def triagem(tipo, foto=""):
     """Perguntas curtas que montam a mensagem do WhatsApp no próprio aparelho. Nada é enviado ao site."""
     if not WHATSAPP:
         return ""
@@ -426,7 +427,7 @@ def triagem(tipo):
     return f"""<section class="sub" id="contato" aria-labelledby="ct-t">
 <div><h2 id="ct-t">Conte o essencial do seu caso.</h2>
 <p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
-<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p></div>
+<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p>{foto}</div>
 <form class="subf" method="GET" action="https://wa.me/{WHATSAPP}" data-tri="{assunto}">
 {"".join(out)}
 <button class="btn p" type="submit">Abrir no WhatsApp</button>
@@ -628,6 +629,8 @@ def lista():
     write("business-letter/index.html", html)
 
 
+FOTO_CONTATO = """<picture><source type="image/webp" srcset="assets/img/vinicius-contato.webp"><img class="fc" src="assets/img/vinicius-contato.jpg" width="900" height="900" alt="Vinicius de Oliveira conversando, gesticulando com as mãos" loading="lazy" decoding="async"></picture>"""
+
 SOBRE = """<p class="lead">Antes de falar de lei, eu entendo como o negócio funciona: quem vende, quem recebe, quem entrega e onde o risco aparece.</p>
 <p>Sou Vinicius de Oliveira, advogado formado pela PUC Minas e inscrito na OAB/MG sob o nº 219.408. Atendo empresas e operações digitais a partir de Belo Horizonte.</p>
 <p>Meu escritório também cresceu pela internet. Sei como é depender de anúncio e de plataforma para trabalhar. Por isso, a entrega aqui é direta: o que está em risco, o que fazer e em que ordem.</p>"""
@@ -658,7 +661,7 @@ def inicio():
 <section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1375" alt="Vinicius de Oliveira, de terno, sorrindo e acenando em uma escadaria" decoding="async"></picture></figure><div class="sobre"><h2>Sobre</h2>{SOBRE}</div></section>
 <section class="faixa"><h2>The Business Letter</h2><div class="g2">{cards}</div>
 <div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>{inscricao(0)}</section>
-<div class="faixa duas">{triagem("geral")}</div>
+<div class="faixa duas">{triagem("geral", FOTO_CONTATO)}</div>
 </main>
 """ + foot(0)
     write("index.html", html)
