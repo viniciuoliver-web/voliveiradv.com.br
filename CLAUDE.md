@@ -55,3 +55,9 @@ Prévia com tudo ligado (inscrição, inglês e LinkedIn de exemplo): acrescente
 - Imagem de compartilhamento: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 fonte/ferramentas/og.py <slug> <foto> --en`
   (grava o `og_imagem` da edição em inglês, por exemplo `bl02-og-en.jpg`).
 - O build liga as duas versões com hreflang e com o link "English" / "Português" no topo.
+
+## Guias (páginas por problema)
+- Metadados em `fonte/guias.json`; corpo em `fonte/guias/<slug>.html` (`{G}` nos links = pasta dos guias). `triagem` escolhe as perguntas em `TRIAGEM`, no `build.py`.
+- Imagem de compartilhamento: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 fonte/ferramentas/og_guias.py`.
+- Contato: chaves `WHATSAPP` e `WHATSAPP_EXIBIDO`. A triagem monta a mensagem no aparelho do visitante; nada é gravado.
+- Nunca citar nem insinuar caso de cliente. Sem promessa de resultado e sem valores.

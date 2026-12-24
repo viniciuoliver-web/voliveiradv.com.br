@@ -10,6 +10,7 @@ Conteúdo:
 Imagens, fontes e PDFs ficam direto em docs/assets e docs/business-letter/pdf.
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -23,6 +24,9 @@ BASE = "https://voliveiradv.com.br"
 DOMINIO = "voliveiradv.com.br"
 INSTAGRAM = "https://www.instagram.com/vinicius.deoliver/"
 MARCA = "VMO Advocacia Empresarial"
+# WHATSAPP: só dígitos, com DDI e DDD. Vazio = some o contato por WhatsApp e a triagem.
+WHATSAPP = "5531992029293"
+WHATSAPP_EXIBIDO = "(31) 99202-9293"
 
 # Chaves de ativação. Vazio = o recurso não aparece no site.
 # LINKEDIN: URL do perfil pessoal (entra no rodapé e no JSON-LD da pessoa).
@@ -49,6 +53,9 @@ _EN_JSON = FONTE / "edicoes_en.json"
 EN_TODAS = json.loads(_EN_JSON.read_text(encoding="utf-8")) if _EN_JSON.exists() else []
 EN = sorted([e for e in EN_TODAS if e.get("publicar") or TUDO], key=lambda e: (e["data"], e["numero"]), reverse=True)
 EN_POR_SLUG = {e["slug"]: e for e in EN}
+
+# Guias: fonte/guias.json + fonte/guias/<slug>.html ({G} no corpo = pasta dos guias)
+GUIAS = json.loads((FONTE / "guias.json").read_text(encoding="utf-8"))
 
 
 def link(path: str) -> str:
@@ -105,6 +112,7 @@ img{display:block;max-width:100%;height:auto}
 .kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
 h1,h2{text-wrap:balance;letter-spacing:-.025em;margin:0}
 h1{font-size:clamp(38px,6.2vw,62px);line-height:1.03;font-weight:800}
+h1.g{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
 h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12;font-weight:750}
 .dek{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:var(--mut);margin:18px 0 0}
 .by{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
@@ -166,7 +174,7 @@ tr.t td{font-weight:750;border-bottom:0}
 .sub .dek{font-size:16px;margin:8px 0 0}
 .subf{display:grid;gap:16px;margin:20px 0 0}
 .subf .lb{display:block;font-size:13px;font-weight:650;margin:0 0 6px}
-.subf input[type=email]{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
+.subf input[type=email],.subf .tx{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer}
 .ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
 .subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:15px;font-weight:650;border-radius:0}
@@ -174,9 +182,17 @@ tr.t td{font-weight:750;border-bottom:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{margin:0;font-size:14px;font-weight:600}
 .msg:empty{display:none}
+.lst{list-style:none;padding:0;margin:0}
+.lst li{margin:0;padding:0;border-top:1px solid var(--rule)}
+.lst li:last-child{border-bottom:1px solid var(--rule)}
+.lst a,.lst div{display:block;padding:20px 0;text-decoration:none}
+.lst b{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.lst a b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lst span{display:block;font-size:15.5px;line-height:1.5;color:var(--mut);margin-top:5px}
+.subf select{display:block;width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
 .legal section h2{font-size:clamp(21px,2.6vw,24px)}
 .legal section p,.legal section li{font-size:16px}
-@media(max-width:600px){body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
+@media(max-width:600px){.nav{gap:16px}.nav a{font-size:13.5px}body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
 @media print{.top,.foot,.acts,.crumbs{display:none}details{border:0}details>*{display:block}}
 """
 
@@ -240,9 +256,14 @@ def topbar(depth, current=None, lang="pt", outro=None):
     bl = up + ("en/business-letter/" if lang == "en" else "business-letter/")
     troca = (f'<a href="{link(outro[1])}" hreflang="{outro[2]}" lang="{outro[2]}">{outro[0]}</a>' if outro else "")
     aria = "Main" if lang == "en" else "Principal"
+    extra_a = extra_b = ""
+    if lang == "pt":
+        g = ' aria-current="page"' if current == "guias" else ""
+        extra_a = f'<a href="{link(up + "guias/")}"{g}>Guias</a>'
+        extra_b = f'<a href="{link(up or "./")}#contato">Contato</a>'
     return f"""<header class="top"><div class="wrap">
 <a class="brand" href="{link(up or './')}"><b>VMO</b><span>Advocacia Empresarial</span></a>
-<nav class="nav" aria-label="{aria}"><a href="{link(bl)}"{cur}>Business Letter</a>{troca}</nav>
+<nav class="nav" aria-label="{aria}">{extra_a}<a href="{link(bl)}"{cur}>Business Letter</a>{extra_b}{troca}</nav>
 </div></header>"""
 
 
@@ -254,6 +275,8 @@ def foot(depth=0, lang="pt"):
                      else f'<a href="{link(up + "privacidade/")}">Privacidade</a>')
     if LINKEDIN:
         links.append(f'<a href="{LINKEDIN}" rel="me noopener">LinkedIn</a>')
+    if WHATSAPP:
+        links.append(f'<a href="https://wa.me/{WHATSAPP}" rel="noopener">WhatsApp {WHATSAPP_EXIBIDO}</a>')
     links.append(f'<a href="{INSTAGRAM}" rel="me noopener">Instagram</a>')
     return f"""<footer class="foot"><div class="wrap">
 <span>{MARCA} · Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</span>
@@ -311,6 +334,128 @@ def inscricao(depth, lang="pt"):
 </form>
 </section>
 {SUB_JS}"""
+
+
+FAIXAS = ["Até R$ 10 mil", "De R$ 10 mil a R$ 50 mil", "De R$ 50 mil a R$ 200 mil", "Acima de R$ 200 mil"]
+TEMPO = ["Menos de 72 horas", "De 3 a 10 dias", "De 11 a 30 dias", "Mais de 30 dias"]
+FATURA = ("Faturamento mensal da empresa", ["Até R$ 20 mil", "De R$ 20 mil a R$ 100 mil", "De R$ 100 mil a R$ 500 mil", "Acima de R$ 500 mil"])
+TRIAGEM = {
+    "saldo": ("Saldo bloqueado", [("Qual empresa reteve o valor?", None), ("Valor retido", FAIXAS), ("Há quanto tempo?", TEMPO),
+              ("Informaram o motivo por escrito?", ["Sim", "Só mensagem genérica", "Não"]), FATURA]),
+    "conta": ("Conta suspensa", [("Em qual plataforma?", None), ("Há quanto tempo?", TEMPO),
+              ("Já houve recurso?", ["Ainda não", "Sim, sem resposta", "Sim, foi negado"]),
+              ("Há dinheiro retido?", ["Não"] + FAIXAS), FATURA]),
+    "reclamacao": ("Reclamações e reputação", [("Onde estão as reclamações?", None),
+              ("Quantas nos últimos 6 meses?", ["Até 10", "De 11 a 50", "De 51 a 200", "Mais de 200"]),
+              ("Alguma já virou processo?", ["Não", "Sim, uma", "Sim, mais de uma"]), FATURA]),
+    "geral": ("Contato pelo site", [("Assunto", ["Saldo ou conta bloqueada", "Contratos e parcerias", "Sócios e estrutura societária",
+              "Trabalhista", "Consumidor e reputação", "Acompanhamento jurídico mensal", "Outro"]),
+              ("Em uma frase, o que está acontecendo?", None), FATURA]),
+}
+
+TRI_JS = """<script>
+document.querySelectorAll('form[data-tri]').forEach(function(f){f.addEventListener('submit',function(ev){
+ev.preventDefault();var t=['Olá, Vinicius. Vim pelo site da VMO.','Assunto: '+f.dataset.tri];
+f.querySelectorAll('[data-q]').forEach(function(c){if(c.value.trim())t.push(c.dataset.q+' '+c.value.trim())});
+location.href=f.action+'?text='+encodeURIComponent(t.join('\\n'))})});
+</script>"""
+
+
+def triagem(tipo):
+    """Perguntas curtas que montam a mensagem do WhatsApp no próprio aparelho. Nada é enviado ao site."""
+    if not WHATSAPP:
+        return ""
+    assunto, campos = TRIAGEM[tipo]
+    out = []
+    for i, (q, ops) in enumerate(campos, 1):
+        chave = q if q.endswith("?") else q + ":"
+        if ops:
+            c = (f'<select id="t{i}" data-q="{esc(chave)}"><option value="">Selecione</option>'
+                 + "".join(f"<option>{o}</option>" for o in ops) + "</select>")
+        else:
+            c = f'<input class="tx" id="t{i}" type="text" maxlength="160" data-q="{esc(chave)}" autocomplete="off" required>'
+        out.append(f'<div><label class="lb" for="t{i}">{q}</label>{c}</div>')
+    return f"""<section class="sub" id="contato" aria-labelledby="ct-t">
+<p class="kick">Contato</p>
+<h2 id="ct-t">Conte o essencial do seu caso.</h2>
+<p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
+<form class="subf" method="GET" action="https://wa.me/{WHATSAPP}" data-tri="{assunto}">
+{"".join(out)}
+<button class="btn p" type="submit">Abrir no WhatsApp</button>
+</form>
+<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p>
+</section>
+{TRI_JS}"""
+
+
+def lista_guias(up=""):
+    return '<ul class="lst">' + "".join(
+        f'<li><a href="{link(up + "guias/" + g["slug"] + "/")}"><b>{g["titulo"]}</b><span>{g["resumo"]}</span></a></li>'
+        for g in GUIAS) + "</ul>"
+
+
+def guia(g):
+    d, url = 2, f"{BASE}/guias/{g['slug']}/"
+    corpo = (FONTE / "guias" / f"{g['slug']}.html").read_text(encoding="utf-8").strip()
+    corpo = re.sub(r'href="\{G\}([^"]+)"', lambda m: f'href="{link("../" + m.group(1))}"', corpo)
+    data = f"{g['data']}T09:00:00-03:00"
+    og = f"guia-{g['slug']}.jpg"
+    ld = {"@context": "https://schema.org", "@graph": [ORG, PERSON,
+          {"@type": "Article", "@id": f"{url}#article", "headline": g["titulo"], "description": g["seo_descricao"],
+           "image": [f"{BASE}/assets/img/{og}"], "datePublished": data, "dateModified": data,
+           "author": {"@id": f"{BASE}/#vinicius"}, "publisher": {"@id": f"{BASE}/#org"}, "mainEntityOfPage": url,
+           "url": url, "inLanguage": "pt-BR", "articleSection": g["tema"], "keywords": g["palavras_chave"]},
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{BASE}/"},
+              {"@type": "ListItem", "position": 2, "name": "Guias", "item": f"{BASE}/guias/"},
+              {"@type": "ListItem", "position": 3, "name": g["titulo"], "item": url}]}]}
+    outros = "".join(f'<li><a href="{link("../" + o["slug"] + "/")}"><b>{o["titulo"]}</b><span>{o["resumo"]}</span></a></li>'
+                     for o in GUIAS if o is not g)
+    ir = '<div class="acts"><a class="btn" href="#contato">Falar sobre o seu caso</a></div>' if WHATSAPP else ""
+    html = head(g["seo_titulo"], g["seo_descricao"], url, d, og, g["titulo"], "article",
+                f'<meta property="article:published_time" content="{data}">', ld) + topbar(d, "guias") + f"""
+<main class="wrap"><article class="col">
+<p class="crumbs"><a href="{link('../../')}">Início</a> › <a href="{link('../')}">Guias</a> › {g['tema']}</p>
+<div class="mast"><span>Guia</span><span>{g['tema']}</span></div>
+<h1 class="g">{g['titulo']}</h1>
+<p class="dek">{g['subtitulo']}</p>
+<p class="by"><span>Por <strong>Vinicius de Oliveira</strong> · OAB/MG 219.408</span><time datetime="{g['data']}">{g['data_humana']}</time><span>Leitura de {g['leitura_min']} min</span></p>
+{ir}
+{corpo}
+{triagem(g['triagem'])}
+<section><p class="kick">Outros guias</p><ul class="lst">{outros}</ul></section>
+</article></main>
+""" + foot(d)
+    write(f"guias/{g['slug']}/index.html", html)
+
+
+def guias_indice():
+    url = f"{BASE}/guias/"
+    title = f"Guias para empresas e operações digitais | VMO"
+    desc = "Guias curtos para quem vende pela internet: saldo bloqueado em gateway, conta suspensa em marketplace e resposta a reclamações de consumidores."
+    ld = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "CollectionPage", "@id": f"{url}#page", "name": "Guias",
+          "url": url, "description": desc, "inLanguage": "pt-BR", "publisher": {"@id": f"{BASE}/#org"},
+          "hasPart": [{"@type": "Article", "headline": g["titulo"], "url": f"{url}{g['slug']}/"} for g in GUIAS]}]}
+    html = head(title, desc, url, 1, f"guia-{GUIAS[0]['slug']}.jpg", GUIAS[0]["titulo"], jsonld=ld) + topbar(1, "guias") + f"""
+<main class="wrap"><div class="col">
+<p class="crumbs"><a href="{link('../')}">Início</a> › Guias</p>
+<div class="mast"><span>VMO</span><span>Guias</span></div>
+<h1>Guias</h1>
+<p class="dek">O que fazer, em ordem, quando a operação trava.</p>
+<div style="margin-top:34px">{lista_guias('../')}</div>
+{triagem('geral')}
+</div></main>
+""" + foot(1)
+    write("guias/index.html", html)
+
+
+ATUACAO = [
+    ("Bloqueio de saldo e de contas", "Gateways, subadquirentes, marketplaces e redes sociais."),
+    ("Contratos da operação", "Parcerias, mentorias, influenciadores, fornecedores e termos de uso."),
+    ("Sócios e estrutura", "Entrada, saída, participação e regras de decisão entre sócios."),
+    ("Trabalho e consumo", "Prevenção, defesa e acordos com equipe e clientes."),
+    ("Acompanhamento mensal", "Monitoramento de processos, revisão de contratos e apoio às decisões do mês."),
+]
 
 
 def write(rel, html):
@@ -441,12 +586,22 @@ def inicio():
 <h1>{MARCA}</h1>
 <p class="lead">Direito empresarial preventivo e estratégico para empresas e operações digitais: estrutura societária, contratos, relações de trabalho e de consumo.</p>
 <p class="who">Vinicius de Oliveira · OAB/MG 219.408</p>
+{'<div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a></div>' if WHATSAPP else ''}
+<section>
+<p class="kick">Guias</p>
+{lista_guias()}
+</section>
+<section>
+<p class="kick">Atuação</p>
+<ul class="lst">{''.join(f'<li><div><b>{a}</b><span>{b}</span></div></li>' for a, b in ATUACAO)}</ul>
+</section>
 <section>
 <p class="kick">The Business Letter</p>
 <div>{card(0, ULTIMA, link('business-letter/' + ULTIMA['slug'] + '/'))}</div>
 <div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>
 </section>
 {inscricao(0)}
+{triagem("geral")}
 </div></main>
 """ + foot(0)
     write("index.html", html)
@@ -643,6 +798,8 @@ def extras():
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     hoje = max(e.get("atualizado_iso", iso(e))[:10] for e in EDICOES)
     urls = [(f"{BASE}/", hoje), (f"{BASE}/business-letter/", hoje)]
+    urls.append((f"{BASE}/guias/", max(g["data"] for g in GUIAS)))
+    urls += [(f"{BASE}/guias/{g['slug']}/", g["data"]) for g in GUIAS]
     if inscricao_ativa("pt"):
         urls.append((f"{BASE}/privacidade/", PRIVACIDADE_DATA[0]))
     if inscricao_ativa("en"):
@@ -659,7 +816,7 @@ def extras():
     write("CNAME", f"{DOMINIO}\n")
     write(".nojekyll", "")
     write("404.html", f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página não encontrada | VMO</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><style>{CSS.replace('{F}', '')}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia Empresarial</span></a><nav class="nav"><a href="/business-letter/">Business Letter</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia Empresarial</span></a><nav class="nav"><a href="/guias/">Guias</a><a href="/business-letter/">Business Letter</a></nav></div></header>
 <main class="wrap"><div class="col"><div class="mast" style="margin-top:40px"><span>Erro 404</span><span>VMO</span></div><h1>Página não encontrada.</h1><p class="dek">O endereço pode ter mudado. As edições estão reunidas na Business Letter.</p><div class="acts"><a class="btn p" href="/business-letter/">Ir para a Business Letter</a><a class="btn" href="/">Início</a></div></div></main></body></html>
 """)
 
@@ -677,6 +834,9 @@ if inscricao_ativa("pt"):
     privacidade()
 if inscricao_ativa("en"):
     privacy_en()
+for g in GUIAS:
+    guia(g)
+guias_indice()
 lista()
 inicio()
 if PREVIA:

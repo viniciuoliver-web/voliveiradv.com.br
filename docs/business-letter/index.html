@@ -52,6 +52,7 @@ img{display:block;max-width:100%;height:auto}
 .kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
 h1,h2{text-wrap:balance;letter-spacing:-.025em;margin:0}
 h1{font-size:clamp(38px,6.2vw,62px);line-height:1.03;font-weight:800}
+h1.g{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
 h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12;font-weight:750}
 .dek{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:var(--mut);margin:18px 0 0}
 .by{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
@@ -113,7 +114,7 @@ tr.t td{font-weight:750;border-bottom:0}
 .sub .dek{font-size:16px;margin:8px 0 0}
 .subf{display:grid;gap:16px;margin:20px 0 0}
 .subf .lb{display:block;font-size:13px;font-weight:650;margin:0 0 6px}
-.subf input[type=email]{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
+.subf input[type=email],.subf .tx{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer}
 .ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
 .subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:15px;font-weight:650;border-radius:0}
@@ -121,16 +122,24 @@ tr.t td{font-weight:750;border-bottom:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{margin:0;font-size:14px;font-weight:600}
 .msg:empty{display:none}
+.lst{list-style:none;padding:0;margin:0}
+.lst li{margin:0;padding:0;border-top:1px solid var(--rule)}
+.lst li:last-child{border-bottom:1px solid var(--rule)}
+.lst a,.lst div{display:block;padding:20px 0;text-decoration:none}
+.lst b{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.lst a b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lst span{display:block;font-size:15.5px;line-height:1.5;color:var(--mut);margin-top:5px}
+.subf select{display:block;width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
 .legal section h2{font-size:clamp(21px,2.6vw,24px)}
 .legal section p,.legal section li{font-size:16px}
-@media(max-width:600px){body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
+@media(max-width:600px){.nav{gap:16px}.nav a{font-size:13.5px}body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
 @media print{.top,.foot,.acts,.crumbs{display:none}details{border:0}details>*{display:block}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voliveiradv.com.br/#org", "name": "VMO Advocacia Empresarial", "url": "https://voliveiradv.com.br/", "logo": {"@type": "ImageObject", "url": "https://voliveiradv.com.br/assets/img/vmo-logo.png", "width": 512, "height": 512}, "founder": {"@id": "https://voliveiradv.com.br/#vinicius"}}, {"@type": "CollectionPage", "@id": "https://voliveiradv.com.br/business-letter/#page", "name": "The Business Letter", "url": "https://voliveiradv.com.br/business-letter/", "description": "Edições da newsletter da VMO Advocacia Empresarial sobre direito aplicado à gestão de empresas: trabalho, contratos, sociedade e risco.", "inLanguage": "pt-BR", "publisher": {"@id": "https://voliveiradv.com.br/#org"}, "hasPart": [{"@type": "Article", "headline": "A fatura de R$ 9 mil", "url": "https://voliveiradv.com.br/business-letter/02-dolar-e-preco-fixo/", "datePublished": "2026-11-23T09:00:00-03:00"}, {"@type": "Article", "headline": "A jornada muda. A conta também.", "url": "https://voliveiradv.com.br/business-letter/01-fim-da-escala-6x1/", "datePublished": "2026-11-13T09:00:00-03:00"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://voliveiradv.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Business Letter", "item": "https://voliveiradv.com.br/business-letter/"}]}]}</script>
 </head>
 <body><header class="top"><div class="wrap">
 <a class="brand" href="../"><b>VMO</b><span>Advocacia Empresarial</span></a>
-<nav class="nav" aria-label="Principal"><a href="../business-letter/" aria-current="page">Business Letter</a></nav>
+<nav class="nav" aria-label="Principal"><a href="../guias/">Guias</a><a href="../business-letter/" aria-current="page">Business Letter</a><a href="../#contato">Contato</a></nav>
 </div></header>
 <main class="wrap"><div class="col">
 <p class="crumbs"><a href="../">Início</a> › Business Letter</p>
@@ -151,7 +160,7 @@ tr.t td{font-weight:750;border-bottom:0}
 </div></main>
 <footer class="foot"><div class="wrap">
 <span>VMO Advocacia Empresarial · Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</span>
-<span><a href="https://www.instagram.com/vinicius.deoliver/" rel="me noopener">Instagram</a></span>
+<span><a href="https://wa.me/5531992029293" rel="noopener">WhatsApp (31) 99202-9293</a> · <a href="https://www.instagram.com/vinicius.deoliver/" rel="me noopener">Instagram</a></span>
 </div></footer>
 </body>
 </html>
