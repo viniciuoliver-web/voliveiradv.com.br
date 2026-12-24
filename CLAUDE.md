@@ -37,3 +37,27 @@ Edição enviada só como texto (sem PDF do dono), como a nº 02: monte a versã
 (o script avisa se alguma página estoura). Depois siga do passo 6. O texto do dono vai em `fonte/originais/blNN-texto.md`.
 
 Prévia sem publicar: `python3 fonte/build.py --previa /tmp/previa` (links com index.html, sem PDF).
+Prévia com tudo ligado (inscrição, inglês e LinkedIn de exemplo): acrescente `--tudo`. Só vale para a prévia.
+
+## Chaves de ativação (topo de `fonte/build.py`)
+- `LINKEDIN`: URL do perfil. Preenchida, entra no rodapé e no JSON-LD da pessoa.
+- `INSCRICAO["acao"]`: URL do formulário do Brevo da lista em português (o `action` do código de incorporação).
+  Preenchida, aparecem o bloco de inscrição (início, lista e fim de cada edição) e o aviso em `/privacidade/`.
+  `INSCRICAO["acao_en"]` faz o mesmo nas páginas em inglês e em `/en/privacy/`, com lista separada.
+  O formulário envia `EMAIL`, `OPT_IN`, `email_address_check` (armadilha anti-robô) e `locale`. Se o código
+  do Brevo usar outros nomes de campo, ajuste a função `inscricao()`. Use confirmação dupla (double opt-in) no Brevo.
+  Se trocar de provedor ou de local dos servidores, atualize `provedor`, o texto do consentimento e os avisos.
+
+## Edição em inglês
+- Metadados em `fonte/edicoes_en.json` (mesmo `slug` da edição em português); corpo em `fonte/edicoes/en/<slug>.html`,
+  com imagens em `../../../assets/img/...`.
+- Só vai ao ar com `"publicar": true`, depois da revisão do inglês. Ao publicar, ajuste `data_en` para o dia.
+- Imagem de compartilhamento: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 fonte/ferramentas/og.py <slug> <foto> --en`
+  (grava o `og_imagem` da edição em inglês, por exemplo `bl02-og-en.jpg`).
+- O build liga as duas versões com hreflang e com o link "English" / "Português" no topo.
+
+## Guias (páginas por problema)
+- Metadados em `fonte/guias.json`; corpo em `fonte/guias/<slug>.html` (`{G}` nos links = pasta dos guias). `triagem` escolhe as perguntas em `TRIAGEM`, no `build.py`.
+- Imagem de compartilhamento: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 fonte/ferramentas/og_guias.py`.
+- Contato: chaves `WHATSAPP` e `WHATSAPP_EXIBIDO`. A triagem monta a mensagem no aparelho do visitante; nada é gravado.
+- Nunca citar nem insinuar caso de cliente. Sem promessa de resultado e sem valores.

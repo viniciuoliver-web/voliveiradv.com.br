@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "02-dolar-e-preco-fixo",
+    "publicar": false,
+    "revisao": "Tradução da nº 02. Aguardando a revisão do inglês (Bárbara) antes de ir ao ar.",
+    "numero": "02",
+    "data": "2026-11-23",
+    "data_en": "2026-12-18",
+    "data_humana": "November 23, 2026",
+    "mes_ano": "November 2026",
+    "editoria": "Contracts / Exchange rate / Risk",
+    "secao": "Contracts",
+    "titulo_html": "The R$&nbsp;9,000 invoice",
+    "titulo": "The R$ 9,000 invoice",
+    "subtitulo": "The US dollar went above R$ 6. Who took the risk in contracts that already had a fixed price?",
+    "seo_titulo": "Fixed prices in Brazil and the dollar: who bears the risk?",
+    "seo_descricao": "The dollar passed R$ 6. If you sell in Brazil at a fixed price in reais and pay costs in dollars, see who bears the risk and what the contract should say.",
+    "palavras_chave": ["Brazilian contract law", "exchange rate risk Brazil", "fixed-price contract", "risk allocation", "Brazilian Civil Code art. 421-A", "price adjustment clause", "costs in US dollars"],
+    "leitura_min": 3,
+    "imagem": "bl02-capa",
+    "imagem_alt": "Open laptop on a desk with US dollar bills coming out of the screen, in black and white",
+    "og_imagem": "bl02-og-en.jpg",
+    "og_subtitulo": "The US dollar went above R$ 6. Who bears the risk of a fixed price?"
+  }
+]

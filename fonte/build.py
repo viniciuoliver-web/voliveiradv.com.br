@@ -10,6 +10,7 @@ Conteúdo:
 Imagens, fontes e PDFs ficam direto em docs/assets e docs/business-letter/pdf.
 """
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -23,10 +24,38 @@ BASE = "https://voliveiradv.com.br"
 DOMINIO = "voliveiradv.com.br"
 INSTAGRAM = "https://www.instagram.com/vinicius.deoliver/"
 MARCA = "VMO Advocacia Empresarial"
+# WHATSAPP: só dígitos, com DDI e DDD. Vazio = some o contato por WhatsApp e a triagem.
+WHATSAPP = "5531992029293"
+WHATSAPP_EXIBIDO = "(31) 99202-9293"
+
+# Chaves de ativação. Vazio = o recurso não aparece no site.
+# LINKEDIN: URL do perfil pessoal (entra no rodapé e no JSON-LD da pessoa).
+LINKEDIN = ""
+# INSCRICAO: URLs dos formulários do Brevo (o "action" do código de incorporação, …sibforms.com/serve/…).
+#   "acao" = lista em português; "acao_en" = lista em inglês (contatos estrangeiros separados).
+#   Com "acao" preenchida, aparecem o bloco de inscrição e o aviso de privacidade.
+INSCRICAO = {"acao": "", "acao_en": "", "provedor": "Brevo"}
+PRIVACIDADE_DATA = ("2026-12-18", "18 de dezembro de 2026", "December 18, 2026")
+
+# Prévia com tudo ligado, para conferir o visual: --previa SAIDA --tudo (nunca vale para docs/)
+TUDO = PREVIA and "--tudo" in sys.argv
+if TUDO:
+    INSCRICAO = {**INSCRICAO, "acao": "https://exemplo.invalid/serve/pt", "acao_en": "https://exemplo.invalid/serve/en"}
+    LINKEDIN = LINKEDIN or "https://www.linkedin.com/in/exemplo/"
 
 EDICOES = sorted(json.loads((FONTE / "edicoes.json").read_text(encoding="utf-8")),
                  key=lambda e: (e["data"], e["numero"]), reverse=True)
 ULTIMA = EDICOES[0]
+
+# Edições em inglês: fonte/edicoes_en.json + fonte/edicoes/en/<slug>.html.
+# Só vão ao ar as que tiverem "publicar": true (depois da revisão do inglês).
+_EN_JSON = FONTE / "edicoes_en.json"
+EN_TODAS = json.loads(_EN_JSON.read_text(encoding="utf-8")) if _EN_JSON.exists() else []
+EN = sorted([e for e in EN_TODAS if e.get("publicar") or TUDO], key=lambda e: (e["data"], e["numero"]), reverse=True)
+EN_POR_SLUG = {e["slug"]: e for e in EN}
+
+# Guias: fonte/guias.json + fonte/guias/<slug>.html ({G} no corpo = pasta dos guias)
+GUIAS = json.loads((FONTE / "guias.json").read_text(encoding="utf-8"))
 
 
 def link(path: str) -> str:
@@ -40,6 +69,14 @@ def link(path: str) -> str:
 
 def url_edicao(e):
     return f"{BASE}/business-letter/{e['slug']}/"
+
+
+def url_edicao_en(e):
+    return f"{BASE}/en/business-letter/{e['slug']}/"
+
+
+def inscricao_ativa(lang="pt"):
+    return bool(INSCRICAO["acao_en"] if lang == "en" else INSCRICAO["acao"])
 
 
 def iso(e):
@@ -75,6 +112,7 @@ img{display:block;max-width:100%;height:auto}
 .kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
 h1,h2{text-wrap:balance;letter-spacing:-.025em;margin:0}
 h1{font-size:clamp(38px,6.2vw,62px);line-height:1.03;font-weight:800}
+h1.g{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
 h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12;font-weight:750}
 .dek{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:var(--mut);margin:18px 0 0}
 .by{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
@@ -130,7 +168,31 @@ tr.t td{font-weight:750;border-bottom:0}
 .foot{border-top:1px solid var(--rule);margin-top:72px}
 .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:22px;padding-bottom:34px;font-size:13px;color:var(--mut)}
 .foot a{color:var(--mut)}
-@media(max-width:600px){body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
+.nav{display:flex;gap:22px;flex-wrap:wrap}
+.sub{border:1px solid var(--rule);padding:26px 24px 24px;margin:56px 0 0}
+.sub h2{font-size:clamp(24px,3vw,28px)}
+.sub .dek{font-size:16px;margin:8px 0 0}
+.subf{display:grid;gap:16px;margin:20px 0 0}
+.subf .lb{display:block;font-size:13px;font-weight:650;margin:0 0 6px}
+.subf input[type=email],.subf .tx{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer}
+.ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:15px;font-weight:650;border-radius:0}
+.subf .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{margin:0;font-size:14px;font-weight:600}
+.msg:empty{display:none}
+.lst{list-style:none;padding:0;margin:0}
+.lst li{margin:0;padding:0;border-top:1px solid var(--rule)}
+.lst li:last-child{border-bottom:1px solid var(--rule)}
+.lst a,.lst div{display:block;padding:20px 0;text-decoration:none}
+.lst b{display:block;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.lst a b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lst span{display:block;font-size:15.5px;line-height:1.5;color:var(--mut);margin-top:5px}
+.subf select{display:block;width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
+.legal section h2{font-size:clamp(21px,2.6vw,24px)}
+.legal section p,.legal section li{font-size:16px}
+@media(max-width:600px){.nav{gap:16px}.nav a{font-size:13.5px}body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
 @media print{.top,.foot,.acts,.crumbs{display:none}details{border:0}details>*{display:block}}
 """
 
@@ -140,27 +202,33 @@ ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": MARCA, "url": f"{
 PERSON = {"@type": "Person", "@id": f"{BASE}/#vinicius", "name": "Vinicius de Oliveira", "jobTitle": "Advogado",
           "description": "Advogado inscrito na OAB/MG sob o nº 219.408", "worksFor": {"@id": f"{BASE}/#org"},
           "address": {"@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR"},
-          "sameAs": [INSTAGRAM]}
+          "sameAs": [INSTAGRAM] + ([LINKEDIN] if LINKEDIN else [])}
 
 
 def esc(s):
     return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 
 
-def head(title, desc, canon, depth, og_img, og_alt, og_type="website", extra_meta="", jsonld=None):
+def head(title, desc, canon, depth, og_img, og_alt, og_type="website", extra_meta="", jsonld=None,
+         lang="pt", alternates=None):
+    """alternates: lista de (hreflang, url) com as versões em outros idiomas, incluindo a própria página."""
     f = ("../" * depth).rstrip("/") or "."
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    html_lang, loc, loc_alt = ("en", "en_US", "pt_BR") if lang == "en" else ("pt-BR", "pt_BR", "en_US")
+    alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{u}">\n' for h, u in (alternates or []))
+    if alternates:
+        alt += f'<meta property="og:locale:alternate" content="{loc_alt}">\n'
     return f"""<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{html_lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{alt}<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Vinicius de Oliveira">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="{loc}">
 <meta property="og:site_name" content="{MARCA}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{esc(title)}">
@@ -181,22 +249,213 @@ def head(title, desc, canon, depth, og_img, og_alt, og_type="website", extra_met
 <body>"""
 
 
-def topbar(depth, current=None):
+def topbar(depth, current=None, lang="pt", outro=None):
+    """outro: (rótulo, href, hreflang) da mesma página no outro idioma."""
     up = "../" * depth
     cur = ' aria-current="page"' if current == "bl" else ""
+    bl = up + ("en/business-letter/" if lang == "en" else "business-letter/")
+    troca = (f'<a href="{link(outro[1])}" hreflang="{outro[2]}" lang="{outro[2]}">{outro[0]}</a>' if outro else "")
+    aria = "Main" if lang == "en" else "Principal"
+    extra_a = extra_b = ""
+    if lang == "pt":
+        g = ' aria-current="page"' if current == "guias" else ""
+        extra_a = f'<a href="{link(up + "guias/")}"{g}>Guias</a>'
+        extra_b = f'<a href="{link(up or "./")}#contato">Contato</a>'
     return f"""<header class="top"><div class="wrap">
 <a class="brand" href="{link(up or './')}"><b>VMO</b><span>Advocacia Empresarial</span></a>
-<nav class="nav" aria-label="Principal"><a href="{link(up + 'business-letter/')}"{cur}>Business Letter</a></nav>
+<nav class="nav" aria-label="{aria}">{extra_a}<a href="{link(bl)}"{cur}>Business Letter</a>{extra_b}{troca}</nav>
 </div></header>"""
 
 
-FOOT = f"""<footer class="foot"><div class="wrap">
+def foot(depth=0, lang="pt"):
+    up = "../" * depth
+    links = []
+    if inscricao_ativa(lang):
+        links.append(f'<a href="{link(up + "en/privacy/")}">Privacy</a>' if lang == "en"
+                     else f'<a href="{link(up + "privacidade/")}">Privacidade</a>')
+    if LINKEDIN:
+        links.append(f'<a href="{LINKEDIN}" rel="me noopener">LinkedIn</a>')
+    if WHATSAPP:
+        links.append(f'<a href="https://wa.me/{WHATSAPP}" rel="noopener">WhatsApp {WHATSAPP_EXIBIDO}</a>')
+    links.append(f'<a href="{INSTAGRAM}" rel="me noopener">Instagram</a>')
+    return f"""<footer class="foot"><div class="wrap">
 <span>{MARCA} · Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</span>
-<span><a href="{INSTAGRAM}" rel="me noopener">Instagram</a></span>
+<span>{" · ".join(links)}</span>
 </div></footer>
 </body>
 </html>
 """
+
+
+SUB_JS = """<script>
+document.querySelectorAll('form[data-sub]').forEach(function(f){f.addEventListener('submit',function(ev){
+ev.preventDefault();var m=f.querySelector('.msg'),b=f.querySelector('button');b.disabled=true;m.textContent=f.dataset.wait;
+fetch(f.action+(f.action.indexOf('?')<0?'?':'&')+'isAjax=1',{method:'POST',body:new FormData(f),mode:'no-cors'})
+.then(function(){f.reset();m.textContent=f.dataset.ok}).catch(function(){m.textContent=f.dataset.err})
+.then(function(){b.disabled=false})})});
+</script>"""
+
+
+def inscricao(depth, lang="pt"):
+    """Bloco de inscrição. Sem a URL do formulário configurada, não aparece."""
+    if not inscricao_ativa(lang):
+        return ""
+    up = "../" * depth
+    prov = INSCRICAO["provedor"]
+    if lang == "en":
+        t = dict(acao=INSCRICAO["acao_en"], kick="The Business Letter by email", h="Get the next edition.",
+                 dek="Short editions on Brazilian business law for companies operating in Brazil.",
+                 lb="Email", ck=(f"I want to receive The Business Letter by email and I authorize my email address to be "
+                                 f"stored by {prov}, on servers in the European Union. I can unsubscribe at any time. "
+                                 f'<a href="{link(up + "en/privacy/")}">Privacy notice</a>.'),
+                 btn="Subscribe", loc="en", wait="Sending…",
+                 ok="Almost there: confirm your subscription through the link sent to your email.",
+                 err="It was not possible to send it now. Please try again in a moment.")
+    else:
+        t = dict(acao=INSCRICAO["acao"], kick="The Business Letter por e-mail", h="Receba a próxima edição.",
+                 dek="Edições curtas sobre direito aplicado à gestão de empresas.",
+                 lb="E-mail", ck=(f"Quero receber a The Business Letter por e-mail e autorizo que meu e-mail fique "
+                                  f"armazenado na {prov}, em servidores na União Europeia. Posso cancelar quando quiser. "
+                                  f'<a href="{link(up + "privacidade/")}">Aviso de privacidade</a>.'),
+                 btn="Assinar", loc="pt", wait="Enviando…",
+                 ok="Quase lá: confirme a inscrição pelo link que chegou no seu e-mail.",
+                 err="Não foi possível enviar agora. Tente de novo em instantes.")
+    return f"""<section class="sub" id="{'subscribe' if lang == 'en' else 'assinar'}" aria-labelledby="sub-t">
+<p class="kick">{t['kick']}</p>
+<h2 id="sub-t">{t['h']}</h2>
+<p class="dek">{t['dek']}</p>
+<form class="subf" method="POST" action="{t['acao']}" data-sub data-wait="{t['wait']}" data-ok="{t['ok']}" data-err="{t['err']}">
+<div><label class="lb" for="sub-email">{t['lb']}</label><input id="sub-email" type="email" name="EMAIL" autocomplete="email" required></div>
+<label class="ck"><input type="checkbox" name="OPT_IN" value="1" required><span>{t['ck']}</span></label>
+<input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="locale" value="{t['loc']}">
+<button class="btn p" type="submit">{t['btn']}</button>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+{SUB_JS}"""
+
+
+FAIXAS = ["Até R$ 10 mil", "De R$ 10 mil a R$ 50 mil", "De R$ 50 mil a R$ 200 mil", "Acima de R$ 200 mil"]
+TEMPO = ["Menos de 72 horas", "De 3 a 10 dias", "De 11 a 30 dias", "Mais de 30 dias"]
+FATURA = ("Faturamento mensal da empresa", ["Até R$ 20 mil", "De R$ 20 mil a R$ 100 mil", "De R$ 100 mil a R$ 500 mil", "Acima de R$ 500 mil"])
+TRIAGEM = {
+    "saldo": ("Saldo bloqueado", [("Qual empresa reteve o valor?", None), ("Valor retido", FAIXAS), ("Há quanto tempo?", TEMPO),
+              ("Informaram o motivo por escrito?", ["Sim", "Só mensagem genérica", "Não"]), FATURA]),
+    "conta": ("Conta suspensa", [("Em qual plataforma?", None), ("Há quanto tempo?", TEMPO),
+              ("Já houve recurso?", ["Ainda não", "Sim, sem resposta", "Sim, foi negado"]),
+              ("Há dinheiro retido?", ["Não"] + FAIXAS), FATURA]),
+    "reclamacao": ("Reclamações e reputação", [("Onde estão as reclamações?", None),
+              ("Quantas nos últimos 6 meses?", ["Até 10", "De 11 a 50", "De 51 a 200", "Mais de 200"]),
+              ("Alguma já virou processo?", ["Não", "Sim, uma", "Sim, mais de uma"]), FATURA]),
+    "geral": ("Contato pelo site", [("Assunto", ["Saldo ou conta bloqueada", "Contratos e parcerias", "Sócios e estrutura societária",
+              "Trabalhista", "Consumidor e reputação", "Acompanhamento jurídico mensal", "Outro"]),
+              ("Em uma frase, o que está acontecendo?", None), FATURA]),
+}
+
+TRI_JS = """<script>
+document.querySelectorAll('form[data-tri]').forEach(function(f){f.addEventListener('submit',function(ev){
+ev.preventDefault();var t=['Olá, Vinicius. Vim pelo site da VMO.','Assunto: '+f.dataset.tri];
+f.querySelectorAll('[data-q]').forEach(function(c){if(c.value.trim())t.push(c.dataset.q+' '+c.value.trim())});
+location.href=f.action+'?text='+encodeURIComponent(t.join('\\n'))})});
+</script>"""
+
+
+def triagem(tipo):
+    """Perguntas curtas que montam a mensagem do WhatsApp no próprio aparelho. Nada é enviado ao site."""
+    if not WHATSAPP:
+        return ""
+    assunto, campos = TRIAGEM[tipo]
+    out = []
+    for i, (q, ops) in enumerate(campos, 1):
+        chave = q if q.endswith("?") else q + ":"
+        if ops:
+            c = (f'<select id="t{i}" data-q="{esc(chave)}"><option value="">Selecione</option>'
+                 + "".join(f"<option>{o}</option>" for o in ops) + "</select>")
+        else:
+            c = f'<input class="tx" id="t{i}" type="text" maxlength="160" data-q="{esc(chave)}" autocomplete="off" required>'
+        out.append(f'<div><label class="lb" for="t{i}">{q}</label>{c}</div>')
+    return f"""<section class="sub" id="contato" aria-labelledby="ct-t">
+<p class="kick">Contato</p>
+<h2 id="ct-t">Conte o essencial do seu caso.</h2>
+<p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
+<form class="subf" method="GET" action="https://wa.me/{WHATSAPP}" data-tri="{assunto}">
+{"".join(out)}
+<button class="btn p" type="submit">Abrir no WhatsApp</button>
+</form>
+<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p>
+</section>
+{TRI_JS}"""
+
+
+def lista_guias(up=""):
+    return '<ul class="lst">' + "".join(
+        f'<li><a href="{link(up + "guias/" + g["slug"] + "/")}"><b>{g["titulo"]}</b><span>{g["resumo"]}</span></a></li>'
+        for g in GUIAS) + "</ul>"
+
+
+def guia(g):
+    d, url = 2, f"{BASE}/guias/{g['slug']}/"
+    corpo = (FONTE / "guias" / f"{g['slug']}.html").read_text(encoding="utf-8").strip()
+    corpo = re.sub(r'href="\{G\}([^"]+)"', lambda m: f'href="{link("../" + m.group(1))}"', corpo)
+    data = f"{g['data']}T09:00:00-03:00"
+    og = f"guia-{g['slug']}.jpg"
+    ld = {"@context": "https://schema.org", "@graph": [ORG, PERSON,
+          {"@type": "Article", "@id": f"{url}#article", "headline": g["titulo"], "description": g["seo_descricao"],
+           "image": [f"{BASE}/assets/img/{og}"], "datePublished": data, "dateModified": data,
+           "author": {"@id": f"{BASE}/#vinicius"}, "publisher": {"@id": f"{BASE}/#org"}, "mainEntityOfPage": url,
+           "url": url, "inLanguage": "pt-BR", "articleSection": g["tema"], "keywords": g["palavras_chave"]},
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{BASE}/"},
+              {"@type": "ListItem", "position": 2, "name": "Guias", "item": f"{BASE}/guias/"},
+              {"@type": "ListItem", "position": 3, "name": g["titulo"], "item": url}]}]}
+    outros = "".join(f'<li><a href="{link("../" + o["slug"] + "/")}"><b>{o["titulo"]}</b><span>{o["resumo"]}</span></a></li>'
+                     for o in GUIAS if o is not g)
+    ir = '<div class="acts"><a class="btn" href="#contato">Falar sobre o seu caso</a></div>' if WHATSAPP else ""
+    html = head(g["seo_titulo"], g["seo_descricao"], url, d, og, g["titulo"], "article",
+                f'<meta property="article:published_time" content="{data}">', ld) + topbar(d, "guias") + f"""
+<main class="wrap"><article class="col">
+<p class="crumbs"><a href="{link('../../')}">Início</a> › <a href="{link('../')}">Guias</a> › {g['tema']}</p>
+<div class="mast"><span>Guia</span><span>{g['tema']}</span></div>
+<h1 class="g">{g['titulo']}</h1>
+<p class="dek">{g['subtitulo']}</p>
+<p class="by"><span>Por <strong>Vinicius de Oliveira</strong> · OAB/MG 219.408</span><time datetime="{g['data']}">{g['data_humana']}</time><span>Leitura de {g['leitura_min']} min</span></p>
+{ir}
+{corpo}
+{triagem(g['triagem'])}
+<section><p class="kick">Outros guias</p><ul class="lst">{outros}</ul></section>
+</article></main>
+""" + foot(d)
+    write(f"guias/{g['slug']}/index.html", html)
+
+
+def guias_indice():
+    url = f"{BASE}/guias/"
+    title = f"Guias para empresas e operações digitais | VMO"
+    desc = "Guias curtos para quem vende pela internet: saldo bloqueado em gateway, conta suspensa em marketplace e resposta a reclamações de consumidores."
+    ld = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "CollectionPage", "@id": f"{url}#page", "name": "Guias",
+          "url": url, "description": desc, "inLanguage": "pt-BR", "publisher": {"@id": f"{BASE}/#org"},
+          "hasPart": [{"@type": "Article", "headline": g["titulo"], "url": f"{url}{g['slug']}/"} for g in GUIAS]}]}
+    html = head(title, desc, url, 1, f"guia-{GUIAS[0]['slug']}.jpg", GUIAS[0]["titulo"], jsonld=ld) + topbar(1, "guias") + f"""
+<main class="wrap"><div class="col">
+<p class="crumbs"><a href="{link('../')}">Início</a> › Guias</p>
+<div class="mast"><span>VMO</span><span>Guias</span></div>
+<h1>Guias</h1>
+<p class="dek">O que fazer, em ordem, quando a operação trava.</p>
+<div style="margin-top:34px">{lista_guias('../')}</div>
+{triagem('geral')}
+</div></main>
+""" + foot(1)
+    write("guias/index.html", html)
+
+
+ATUACAO = [
+    ("Bloqueio de saldo e de contas", "Gateways, subadquirentes, marketplaces e redes sociais."),
+    ("Contratos da operação", "Parcerias, mentorias, influenciadores, fornecedores e termos de uso."),
+    ("Sócios e estrutura", "Entrada, saída, participação e regras de decisão entre sócios."),
+    ("Trabalho e consumo", "Prevenção, defesa e acordos com equipe e clientes."),
+    ("Acompanhamento mensal", "Monitoramento de processos, revisão de contratos e apoio às decisões do mês."),
+]
 
 
 def write(rel, html):
@@ -214,16 +473,19 @@ def picture(depth, e, small=False):
             f'loading="lazy" decoding="async"></picture>')
 
 
-def og_alt(e):
+def og_alt(e, lang="pt"):
+    if lang == "en":
+        return f"{e['titulo']} — VMO The Business Letter No. {e['numero']}"
     return f"{e['titulo']} — VMO The Business Letter nº {e['numero']}"
 
 
-def card(depth, e, href):
+def card(depth, e, href, lang="pt"):
+    num, ler = ("No.", "Read the edition") if lang == "en" else ("Nº", "Ler a edição")
     return f"""<a class="card" href="{href}">
 {picture(depth, e, small=True)}
-<div><span class="meta">Nº {e['numero']} · {e['mes_ano']} · {e['editoria']}</span>
+<div><span class="meta">{num} {e['numero']} · {e['mes_ano']} · {e['editoria']}</span>
 <h3>{e['titulo_html']}</h3>
-<p>{e['subtitulo']}</p><span class="go">Ler a edição</span></div></a>"""
+<p>{e['subtitulo']}</p><span class="go">{ler}</span></div></a>"""
 
 
 def edicao(e):
@@ -255,7 +517,13 @@ def edicao(e):
              f'<meta property="article:section" content="{esc(e["secao"])}">\n{tags}')
     pdf_btn = (f'<a class="btn p" href="../pdf/{e["pdf"]}" type="application/pdf">Baixar a edição em PDF</a>'
                if e.get("pdf") and not PREVIA else "")
-    html = head(e["seo_titulo"], e["seo_descricao"], url, d, e["og_imagem"], og_alt(e), "article", extra, ld) + topbar(d, "bl") + f"""
+    en = EN_POR_SLUG.get(e["slug"])
+    alternates = [("pt-BR", url), ("en", url_edicao_en(en)), ("x-default", url)] if en else None
+    outro = ("English", f"../../en/business-letter/{e['slug']}/", "en") if en else None
+    if en:
+        art["workTranslation"] = {"@id": f"{url_edicao_en(en)}#article"}
+    html = head(e["seo_titulo"], e["seo_descricao"], url, d, e["og_imagem"], og_alt(e), "article", extra, ld,
+                alternates=alternates) + topbar(d, "bl", outro=outro) + f"""
 <main class="wrap"><article class="col">
 <p class="crumbs"><a href="{link('../../')}">Início</a> › <a href="{link('../')}">Business Letter</a> › Nº {e['numero']}</p>
 <div class="mast"><span>The Business Letter</span><span>Nº {e['numero']} · {e['mes_ano']}</span></div>
@@ -270,8 +538,9 @@ def edicao(e):
 {pdf_btn}
 <a class="btn" href="{link('../')}">Todas as edições</a>
 </div>
+{inscricao(d)}
 </article></main>
-""" + FOOT
+""" + foot(d)
     write(f"business-letter/{e['slug']}/index.html", html)
 
 
@@ -288,15 +557,19 @@ def lista():
               {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{BASE}/"},
               {"@type": "ListItem", "position": 2, "name": "Business Letter", "item": url}]}]}
     cards = "\n".join(card(d, e, link(f"{e['slug']}/")) for e in EDICOES)
-    html = head(title, desc, url, d, ULTIMA["og_imagem"], og_alt(ULTIMA), jsonld=ld) + topbar(d, "bl") + f"""
+    alternates = [("pt-BR", url), ("en", f"{BASE}/en/business-letter/"), ("x-default", url)] if EN else None
+    outro = ("English", "../en/business-letter/", "en") if EN else None
+    html = head(title, desc, url, d, ULTIMA["og_imagem"], og_alt(ULTIMA), jsonld=ld,
+                alternates=alternates) + topbar(d, "bl", outro=outro) + f"""
 <main class="wrap"><div class="col">
 <p class="crumbs"><a href="{link('../')}">Início</a> › Business Letter</p>
 <div class="mast"><span>VMO</span><span>Edições</span></div>
 <h1>The Business Letter</h1>
 <p class="dek">Direito aplicado à gestão de empresas, em edições curtas.</p>
 <div style="margin-top:34px">{cards}</div>
+{inscricao(d)}
 </div></main>
-""" + FOOT
+""" + foot(d)
     write("business-letter/index.html", html)
 
 
@@ -313,20 +586,227 @@ def inicio():
 <h1>{MARCA}</h1>
 <p class="lead">Direito empresarial preventivo e estratégico para empresas e operações digitais: estrutura societária, contratos, relações de trabalho e de consumo.</p>
 <p class="who">Vinicius de Oliveira · OAB/MG 219.408</p>
+{'<div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a></div>' if WHATSAPP else ''}
+<section>
+<p class="kick">Guias</p>
+{lista_guias()}
+</section>
+<section>
+<p class="kick">Atuação</p>
+<ul class="lst">{''.join(f'<li><div><b>{a}</b><span>{b}</span></div></li>' for a, b in ATUACAO)}</ul>
+</section>
 <section>
 <p class="kick">The Business Letter</p>
 <div>{card(0, ULTIMA, link('business-letter/' + ULTIMA['slug'] + '/'))}</div>
 <div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>
 </section>
+{inscricao(0)}
+{triagem("geral")}
 </div></main>
-""" + FOOT
+""" + foot(0)
     write("index.html", html)
+
+
+def edicao_en(e):
+    d = 3
+    url = url_edicao_en(e)
+    pt_url = url_edicao(e)
+    corpo = (FONTE / "edicoes" / "en" / f"{e['slug']}.html").read_text(encoding="utf-8").strip()
+    art = {"@type": "Article", "@id": f"{url}#article", "headline": e["titulo"],
+           "alternativeHeadline": e["subtitulo"], "description": e["seo_descricao"],
+           "image": [f"{BASE}/assets/img/{e['og_imagem']}", f"{BASE}/assets/img/{e['imagem']}.jpg"],
+           "datePublished": f"{e['data_en']}T09:00:00-03:00", "dateModified": f"{e['data_en']}T09:00:00-03:00",
+           "author": {"@id": f"{BASE}/#vinicius"}, "publisher": {"@id": f"{BASE}/#org"},
+           "mainEntityOfPage": url, "url": url, "inLanguage": "en",
+           "articleSection": e["secao"], "keywords": e["palavras_chave"],
+           "translationOfWork": {"@id": f"{pt_url}#article"},
+           "isPartOf": {"@type": "CreativeWorkSeries", "name": "The Business Letter", "url": f"{BASE}/en/business-letter/"}}
+    ld = {"@context": "https://schema.org", "@graph": [ORG, PERSON, art,
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "VMO", "item": f"{BASE}/"},
+              {"@type": "ListItem", "position": 2, "name": "The Business Letter in English", "item": f"{BASE}/en/business-letter/"},
+              {"@type": "ListItem", "position": 3, "name": f"No. {e['numero']} — {e['titulo']}", "item": url}]}]}
+    tags = "".join(f'<meta property="article:tag" content="{esc(k)}">\n' for k in e["palavras_chave"][:4])
+    extra = (f'<meta property="article:published_time" content="{e["data_en"]}T09:00:00-03:00">\n'
+             '<meta property="article:author" content="Vinicius de Oliveira">\n'
+             f'<meta property="article:section" content="{esc(e["secao"])}">\n{tags}')
+    alternates = [("pt-BR", pt_url), ("en", url), ("x-default", pt_url)]
+    pt_rel = f"../../../business-letter/{e['slug']}/"
+    html = head(e["seo_titulo"], e["seo_descricao"], url, d, e["og_imagem"], og_alt(e, "en"), "article", extra, ld,
+                lang="en", alternates=alternates) + topbar(d, "bl", "en", ("Português", pt_rel, "pt-BR")) + f"""
+<main class="wrap"><article class="col">
+<p class="crumbs"><a href="{link('../../../')}">VMO</a> › <a href="{link('../')}">Business Letter</a> › No. {e['numero']}</p>
+<div class="mast"><span>The Business Letter</span><span>No. {e['numero']} · {e['mes_ano']}</span></div>
+<p class="kick">{e['editoria']}</p>
+<h1>{e['titulo_html']}</h1>
+<p class="dek">{e['subtitulo']}</p>
+<p class="by"><span>By <strong>Vinicius de Oliveira</strong> · Brazilian lawyer, OAB/MG 219.408</span><time datetime="{e['data']}">{e['data_humana']}</time><span>{e['leitura_min']}-minute read</span></p>
+
+{corpo}
+
+<div class="acts">
+<a class="btn" href="{link('../')}">All editions</a>
+<a class="btn" href="{link(pt_rel)}" hreflang="pt-BR" lang="pt-BR">Ler em português</a>
+</div>
+{inscricao(d, "en")}
+</article></main>
+""" + foot(d, "en")
+    write(f"en/business-letter/{e['slug']}/index.html", html)
+
+
+def lista_en():
+    d = 2
+    url = f"{BASE}/en/business-letter/"
+    pt_url = f"{BASE}/business-letter/"
+    title = "The Business Letter in English | VMO"
+    desc = ("English editions of The Business Letter: Brazilian business law applied to company management, "
+            "for companies that operate or sell in Brazil.")
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+          {"@type": "CollectionPage", "@id": f"{url}#page", "name": "The Business Letter in English", "url": url,
+           "description": desc, "inLanguage": "en", "publisher": {"@id": f"{BASE}/#org"},
+           "hasPart": [{"@type": "Article", "headline": e["titulo"], "url": url_edicao_en(e),
+                        "datePublished": f"{e['data_en']}T09:00:00-03:00"} for e in EN]},
+          {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "VMO", "item": f"{BASE}/"},
+              {"@type": "ListItem", "position": 2, "name": "The Business Letter in English", "item": url}]}]}
+    cards = "\n".join(card(d, e, link(f"{e['slug']}/"), "en") for e in EN)
+    alternates = [("pt-BR", pt_url), ("en", url), ("x-default", pt_url)]
+    html = head(title, desc, url, d, EN[0]["og_imagem"], og_alt(EN[0], "en"), jsonld=ld, lang="en",
+                alternates=alternates) + topbar(d, "bl", "en", ("Português", "../../business-letter/", "pt-BR")) + f"""
+<main class="wrap"><div class="col">
+<p class="crumbs"><a href="{link('../../')}">VMO</a> › Business Letter</p>
+<div class="mast"><span>VMO</span><span>English editions</span></div>
+<h1>The Business Letter</h1>
+<p class="dek">Brazilian business law applied to company management, in short editions. Written in Belo Horizonte, Brazil.</p>
+<div style="margin-top:34px">{cards}</div>
+{inscricao(d, "en")}
+</div></main>
+""" + foot(d, "en")
+    write("en/business-letter/index.html", html)
+
+
+def pagina_legal(rel, depth, lang, title, desc, h1, dek, secoes, atualizado):
+    url = f"{BASE}/{rel}"
+    corpo = "\n".join(f"<section><h2>{h}</h2>\n{c}</section>" for h, c in secoes)
+    ld = {"@context": "https://schema.org", "@graph": [ORG,
+          {"@type": "WebPage", "@id": f"{url}#page", "name": h1, "url": url, "description": desc,
+           "inLanguage": "en" if lang == "en" else "pt-BR", "publisher": {"@id": f"{BASE}/#org"}}]}
+    alternates = None
+    if inscricao_ativa("pt") and inscricao_ativa("en"):
+        pt, en = f"{BASE}/privacidade/", f"{BASE}/en/privacy/"
+        alternates = [("pt-BR", pt), ("en", en), ("x-default", pt)]
+    outro = None
+    if alternates:
+        outro = ("Português", "../../privacidade/", "pt-BR") if lang == "en" else ("English", "../en/privacy/", "en")
+    html = head(title, desc, url, depth, ULTIMA["og_imagem"], og_alt(ULTIMA), jsonld=ld, lang=lang,
+                alternates=alternates) + topbar(depth, lang=lang, outro=outro) + f"""
+<main class="wrap"><article class="col legal">
+<div class="mast" style="margin-top:40px"><span>VMO</span><span>{'Privacy' if lang == 'en' else 'Privacidade'}</span></div>
+<h1>{h1}</h1>
+<p class="dek">{dek}</p>
+{corpo}
+<p class="disc">{atualizado}</p>
+</article></main>
+""" + foot(depth, lang)
+    write(f"{rel}index.html", html)
+
+
+def privacidade():
+    prov = INSCRICAO["provedor"]
+    secoes = [
+        ("Quem é o controlador",
+         "<p>Vinicius de Oliveira, advogado inscrito na OAB/MG sob o nº 219.408, responsável pela "
+         f"{MARCA} e pela The Business Letter, em Belo Horizonte/MG. É quem decide sobre o tratamento dos dados "
+         "descritos aqui (Lei nº 13.709/2018, a LGPD, art. 5º, VI).</p>"),
+        ("Que dados são coletados",
+         "<p>O e-mail informado no formulário de inscrição e o registro de data e hora do consentimento e da "
+         "confirmação da inscrição.</p>"),
+        ("Para que servem",
+         "<p>Somente para enviar as edições da The Business Letter e avisos ligados a ela. A lista não é vendida "
+         "nem cedida a terceiros.</p>"),
+        ("Base legal",
+         "<p>O consentimento (LGPD, art. 7º, I), dado ao marcar a caixa do formulário e confirmado pelo link "
+         "enviado ao seu e-mail.</p>"),
+        ("Onde os dados ficam",
+         f"<p>A lista fica na {prov}, plataforma de envio de e-mails que atua como operadora (LGPD, art. 5º, VII), "
+         "em servidores na União Europeia. Como isso é uma transferência internacional de dados, ela se apoia no "
+         "consentimento específico e em destaque dado no formulário, que informa o caráter internacional da "
+         "transferência (LGPD, art. 33, VIII).</p>"),
+        ("Por quanto tempo",
+         "<p>Enquanto a inscrição estiver ativa. Depois do cancelamento, o endereço só é mantido, se necessário, "
+         "numa lista de bloqueio, para garantir que você não receba novos envios.</p>"),
+        ("Seus direitos",
+         "<p>Você pode, a qualquer momento, confirmar se seus dados são tratados, acessá-los, corrigi-los, pedir "
+         "a eliminação ou a portabilidade, saber com quem foram compartilhados e revogar o consentimento "
+         "(LGPD, arts. 8º, § 5º, e 18).</p>"),
+        ("Como cancelar ou fazer um pedido",
+         "<p>Todo e-mail da The Business Letter traz um link para cancelar a inscrição. Para os demais pedidos, "
+         "basta responder a qualquer edição recebida.</p>"),
+        ("Cookies",
+         "<p>Este site não usa cookies de publicidade nem ferramentas de análise de visitas.</p>"),
+    ]
+    pagina_legal("privacidade/", 1, "pt", f"Aviso de privacidade | {MARCA}",
+                 "Como a VMO Advocacia Empresarial trata o e-mail de quem assina a The Business Letter: finalidade, "
+                 "base legal, onde os dados ficam e seus direitos.",
+                 "Aviso de privacidade", "Como é tratado o e-mail de quem assina a The Business Letter.",
+                 secoes, f"Atualizado em {PRIVACIDADE_DATA[1]}.")
+
+
+def privacy_en():
+    prov = INSCRICAO["provedor"]
+    secoes = [
+        ("Who the controller is",
+         "<p>Vinicius de Oliveira, a Brazilian lawyer registered with the Brazilian Bar (OAB/MG No. 219,408), "
+         f"responsible for {MARCA} and The Business Letter, in Belo Horizonte, Brazil. He decides how the data "
+         "described here is processed (Brazilian General Data Protection Law, Law No. 13,709/2018, the LGPD, "
+         "art. 5, VI).</p>"),
+        ("What data is collected",
+         "<p>The email address entered in the subscription form and a record of the date and time of your consent "
+         "and of the subscription confirmation.</p>"),
+        ("What it is used for",
+         "<p>Only to send editions of The Business Letter and notices related to it. The list is not sold or "
+         "given to third parties.</p>"),
+        ("Legal basis",
+         "<p>Consent (LGPD, art. 7, I), given by ticking the box in the form and confirmed through the link sent "
+         "to your email.</p>"),
+        ("Where the data is stored",
+         f"<p>The list is kept by {prov}, an email platform acting as processor (LGPD, art. 5, VII), on servers in "
+         "the European Union. Because this is an international data transfer, it relies on the specific and "
+         "prominent consent given in the form, which states that the transfer is international (LGPD, art. 33, "
+         "VIII).</p>"),
+        ("How long it is kept",
+         "<p>While your subscription is active. After you unsubscribe, the address is only kept, where needed, on "
+         "a suppression list to make sure you receive no further emails.</p>"),
+        ("Your rights",
+         "<p>At any time, you can confirm whether your data is processed, access it, correct it, ask for its "
+         "deletion or portability, find out who it was shared with and withdraw your consent (LGPD, arts. 8, "
+         "§ 5, and 18).</p>"),
+        ("How to unsubscribe or make a request",
+         "<p>Every email from The Business Letter has an unsubscribe link. For any other request, simply reply to "
+         "any edition you receive.</p>"),
+        ("Cookies",
+         "<p>This site does not use advertising cookies or visitor analytics tools.</p>"),
+    ]
+    pagina_legal("en/privacy/", 2, "en", f"Privacy notice | {MARCA}",
+                 "How VMO Advocacia Empresarial handles the email addresses of The Business Letter subscribers: "
+                 "purpose, legal basis, storage and your rights.",
+                 "Privacy notice", "How the email addresses of The Business Letter subscribers are handled.",
+                 secoes, f"Last updated {PRIVACIDADE_DATA[2]}.")
 
 
 def extras():
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     hoje = max(e.get("atualizado_iso", iso(e))[:10] for e in EDICOES)
     urls = [(f"{BASE}/", hoje), (f"{BASE}/business-letter/", hoje)]
+    urls.append((f"{BASE}/guias/", max(g["data"] for g in GUIAS)))
+    urls += [(f"{BASE}/guias/{g['slug']}/", g["data"]) for g in GUIAS]
+    if inscricao_ativa("pt"):
+        urls.append((f"{BASE}/privacidade/", PRIVACIDADE_DATA[0]))
+    if inscricao_ativa("en"):
+        urls.append((f"{BASE}/en/privacy/", PRIVACIDADE_DATA[0]))
+    if EN:
+        urls.append((f"{BASE}/en/business-letter/", max(e["data_en"] for e in EN)))
+        urls += [(url_edicao_en(e), e["data_en"]) for e in EN]
     for e in EDICOES:
         urls.append((url_edicao(e), e.get("atualizado_iso", iso(e))[:10]))
         if e.get("pdf"):
@@ -336,7 +816,7 @@ def extras():
     write("CNAME", f"{DOMINIO}\n")
     write(".nojekyll", "")
     write("404.html", f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página não encontrada | VMO</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><style>{CSS.replace('{F}', '')}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia Empresarial</span></a><nav class="nav"><a href="/business-letter/">Business Letter</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia Empresarial</span></a><nav class="nav"><a href="/guias/">Guias</a><a href="/business-letter/">Business Letter</a></nav></div></header>
 <main class="wrap"><div class="col"><div class="mast" style="margin-top:40px"><span>Erro 404</span><span>VMO</span></div><h1>Página não encontrada.</h1><p class="dek">O endereço pode ter mudado. As edições estão reunidas na Business Letter.</p><div class="acts"><a class="btn p" href="/business-letter/">Ir para a Business Letter</a><a class="btn" href="/">Início</a></div></div></main></body></html>
 """)
 
@@ -344,6 +824,19 @@ def extras():
 for e in EDICOES:
     assert (FONTE / "edicoes" / f"{e['slug']}.html").exists(), f"falta fonte/edicoes/{e['slug']}.html"
     edicao(e)
+for e in EN:
+    assert e["slug"] in {x["slug"] for x in EDICOES}, f"edição em inglês sem a original em português: {e['slug']}"
+    assert (FONTE / "edicoes" / "en" / f"{e['slug']}.html").exists(), f"falta fonte/edicoes/en/{e['slug']}.html"
+    edicao_en(e)
+if EN:
+    lista_en()
+if inscricao_ativa("pt"):
+    privacidade()
+if inscricao_ativa("en"):
+    privacy_en()
+for g in GUIAS:
+    guia(g)
+guias_indice()
 lista()
 inicio()
 if PREVIA:
