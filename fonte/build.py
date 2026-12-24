@@ -23,7 +23,7 @@ OUT = Path(sys.argv[sys.argv.index("--previa") + 1]) if PREVIA else RAIZ / "docs
 BASE = "https://voliveiradv.com.br"
 DOMINIO = "voliveiradv.com.br"
 INSTAGRAM = "https://www.instagram.com/vinicius.deoliver/"
-MARCA = "VMO Advocacia Empresarial"
+MARCA = "VMO Advocacia"
 # WHATSAPP: só dígitos, com DDI e DDD. Vazio = some o contato por WhatsApp e a triagem.
 WHATSAPP = "5531992029293"
 WHATSAPP_EXIBIDO = "(31) 99202-9293"
@@ -90,7 +90,7 @@ CSS = """
    COLOUR and TYPE: branco e preto, cinzas de apoio; Inter variável
    LAYOUT: coluna de leitura de 720px, faixas de número com fio fino */
 @font-face{font-family:"Inter";src:url("{F}/assets/fonts/inter-var-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mut:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#dcdcdc,#2c2c2c);--inv:light-dark(#111111,#f1f1f1);--invink:light-dark(#ffffff,#111111)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--azul:light-dark(#071426,#f1f1f1);--lar:#e65a1e;--larx:light-dark(#c94717,#ff8a55);--mut:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#dcdcdc,#2c2c2c);--inv:light-dark(#111111,#f1f1f1);--invink:light-dark(#ffffff,#111111)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -104,12 +104,12 @@ img{display:block;max-width:100%;height:auto}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
 .brand b{font-size:24px;font-weight:800;letter-spacing:-.02em}
-.brand span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.brand span{font-size:15px;font-weight:600;color:var(--mut)}
 .nav a{font-size:14px;font-weight:600;text-decoration:none;padding:12px 0;display:inline-block}
 .nav a[aria-current]{text-decoration:underline}
 .crumbs{font-size:13px;color:var(--mut);margin:22px 0 0}
 .crumbs a{color:var(--mut)}
-.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.kick{font-size:15px;font-weight:700;margin:0 0 14px}
 h1,h2{text-wrap:balance;letter-spacing:-.025em;margin:0}
 h1{font-size:clamp(38px,6.2vw,62px);line-height:1.03;font-weight:800}
 h1.g{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
@@ -117,13 +117,13 @@ h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12;font-weight:750}
 .dek{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:var(--mut);margin:18px 0 0}
 .by{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
 .by strong{color:var(--ink);font-weight:600}
-.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 26px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--mut);margin:34px 0 26px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 figure{margin:36px 0 0}
-figcaption{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+figcaption{font-size:12px;font-weight:600;color:var(--mut);margin-top:10px}
 .stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 36px;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:24px 0;margin:36px 0 0}
 .stat .n{font-size:clamp(40px,6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .stat p{margin:0;font-size:13px;line-height:1.5;color:var(--mut)}
-.stat p b{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.stat p b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .norma{font-size:14px;line-height:1.55;color:var(--mut);margin:14px 0 0}
 section{margin:44px 0 0}
 section p{margin:14px 0 0}
@@ -134,7 +134,7 @@ section li{margin:10px 0 0;padding-left:.2em}
 .pull{font-size:clamp(20px,2.6vw,24px);line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:28px 0 0;padding-left:18px;border-left:3px solid var(--ink)}
 .cen{border-top:1px solid var(--rule);padding:22px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px 32px;align-items:start}
 .cen:last-of-type{border-bottom:1px solid var(--rule)}
-.cen .l{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.cen .l{font-size:15px;font-weight:700;color:var(--mut);margin:0 0 6px}
 .cen .v{font-size:clamp(34px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap;margin:0}
 .cen p{margin:0;font-size:16px}
 .box{background:var(--inv);color:var(--invink);padding:22px 24px;margin:28px 0 0}
@@ -148,10 +148,10 @@ details .in{padding:0 18px 18px}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
-thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);font-weight:700}
+thead th{font-size:12px;color:var(--mut);font-weight:700}
 tr.t td{font-weight:750;border-bottom:0}
 .diag{border-top:2px solid var(--ink);margin:30px 0 0;padding-top:16px}
-.diag b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.diag b{display:block;font-size:15px}
 .diag span{display:block;font-size:15px;margin-top:4px}
 .disc{font-size:13px;color:var(--mut);margin:18px 0 0}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
@@ -161,7 +161,7 @@ tr.t td{font-weight:750;border-bottom:0}
 .card:last-child{border-bottom:1px solid var(--rule)}
 .card h3{font-size:clamp(24px,3.2vw,30px);line-height:1.12;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
 .card p{margin:10px 0 0;color:var(--mut);font-size:16px}
-.card .meta{display:block;line-height:1.5;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.card .meta{display:block;line-height:1.5;font-size:15px;font-weight:700;color:var(--mut)}
 .card .go{display:inline-block;margin-top:14px;font-size:15px;font-weight:650;text-decoration:underline}
 .lead{font-size:clamp(19px,2.3vw,22px);line-height:1.5;margin:18px 0 0}
 .who{font-size:15px;color:var(--mut);margin:16px 0 0}
@@ -177,7 +177,7 @@ tr.t td{font-weight:750;border-bottom:0}
 .subf input[type=email],.subf .tx{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer}
 .ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
-.subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:15px;font-weight:650;border-radius:0}
+.subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:16px;font-weight:650;border-radius:6px}
 .subf .btn[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{margin:0;font-size:14px;font-weight:600}
@@ -194,6 +194,54 @@ tr.t td{font-weight:750;border-bottom:0}
 .legal section p,.legal section li{font-size:16px}
 @media(max-width:600px){.nav{gap:16px}.nav a{font-size:13.5px}body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
 @media print{.top,.foot,.acts,.crumbs{display:none}details{border:0}details>*{display:block}}
+/* Marca: azul nos títulos, laranja nos detalhes */
+h1,h2,h3,.lst b,.brand{color:var(--azul)}
+.wrap{max-width:1240px}
+.brand{gap:7px}.brand b{letter-spacing:-.02em}.brand span{display:inline;font-size:24px;font-weight:500;color:var(--azul);letter-spacing:-.02em}
+.top .wrap{min-height:76px}
+.nav{align-items:center;gap:30px}.nav a{font-size:16px;font-weight:600}
+.nav a:hover,.foot a:hover{color:var(--larx)}.nav a[aria-current]{text-decoration-color:var(--lar);text-decoration-thickness:2px;text-underline-offset:7px}
+.nav a.ct{background:#c94717;color:#fff;padding:11px 20px;border-radius:6px}.nav a.ct:hover{background:#a93a10;color:#fff}
+.btn,.sub,.subf select,.subf input[type=email],.subf .tx{border-radius:6px}
+.btn{min-height:50px;padding:0 24px;font-size:16px}.btn:hover{border-color:var(--larx);color:var(--larx)}
+.btn.p{background:#c94717;border-color:#c94717;color:#fff}.btn.p:hover{background:#a93a10;border-color:#a93a10;color:#fff}
+article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
+.pull{border-left-color:var(--lar)}
+.foot{border:0;background:#071426}.foot .wrap{padding-top:34px;padding-bottom:38px;font-size:15px;color:#c9d1dc}.foot a{color:#fff}.foot a:hover{color:#ff8a55}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,92px);align-items:center;padding:clamp(28px,5vw,68px) 0 clamp(34px,5vw,76px)}
+.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.03}
+.hero .lead{max-width:33em;color:var(--mut)}
+.hero .who{margin-top:26px}
+.foto{position:relative;margin:0;padding:0 26px 26px 0}
+.foto::before{content:"";position:absolute;right:0;bottom:0;width:58%;height:64%;background:var(--lar);border-radius:6px}
+.foto img{position:relative;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:50% 0;border-radius:6px}
+.faixa{border-top:1px solid var(--rule);padding:clamp(40px,5.5vw,76px) 0;margin:0}
+.faixa>h2{margin-bottom:32px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
+.g3 a{display:flex;flex-direction:column;text-decoration:none;border-top:3px solid var(--azul);padding:22px 0 8px}
+.g3 a:hover{border-top-color:var(--lar)}
+.g3 b{font-size:23px;line-height:1.22;letter-spacing:-.02em;color:var(--azul)}
+.g3 span{color:var(--mut);font-size:16.5px;margin:12px 0 18px}
+.g3 i{font-style:normal;font-weight:650;color:var(--larx);margin-top:auto}
+.lado{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(32px,6vw,92px);align-items:start}
+.lado>*{margin:0}
+.at{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;list-style:none;padding:0;margin:0}
+.at li{margin:0;padding:0}.at b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:var(--azul)}
+.at span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
+.sobre p{margin:0 0 16px}.sobre .lead{color:var(--azul);font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
+.eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:center}.eu figure{margin:0}.eu img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.eu h2{margin:0 0 22px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.g2 .card{display:block;border:0;padding:0}.g2 .card img{border-radius:6px}.g2 .card>div{margin-top:18px}.card .go{color:var(--larx)}
+.faixa .acts{margin-top:32px}
+.duas .sub{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px clamp(32px,6vw,92px);align-items:start}
+.duas .sub{border:0;padding:0;margin:0;scroll-margin-top:40px}
+.duas .subf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0}
+.duas .subf .btn,.duas .subf .larga{grid-column:1/-1}
+@media(min-width:1000px){.guia{display:grid;grid-template-columns:240px minmax(0,720px);gap:0 72px;justify-content:center;align-items:start}.guia .toc{position:sticky;top:28px;margin-top:64px}}
+.toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
+@media(max-width:999px){.toc{display:none}}
+@media(max-width:860px){.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:320px}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
 """
 
 ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": MARCA, "url": f"{BASE}/",
@@ -259,10 +307,10 @@ def topbar(depth, current=None, lang="pt", outro=None):
     extra_a = extra_b = ""
     if lang == "pt":
         g = ' aria-current="page"' if current == "guias" else ""
-        extra_a = f'<a href="{link(up + "guias/")}"{g}>Guias</a>'
-        extra_b = f'<a href="{link(up or "./")}#contato">Contato</a>'
+        extra_a = f'<a href="{link(up or "./")}#sobre">Sobre</a><a href="{link(up + "guias/")}"{g}>Guias</a>'
+        extra_b = f'<a href="{link(up or "./")}#contato" class="ct">Contato</a>'
     return f"""<header class="top"><div class="wrap">
-<a class="brand" href="{link(up or './')}"><b>VMO</b><span>Advocacia Empresarial</span></a>
+<a class="brand" href="{link(up or './')}"><b>VMO</b><span>Advocacia</span></a>
 <nav class="nav" aria-label="{aria}">{extra_a}<a href="{link(bl)}"{cur}>Business Letter</a>{extra_b}{troca}</nav>
 </div></header>"""
 
@@ -376,14 +424,13 @@ def triagem(tipo):
             c = f'<input class="tx" id="t{i}" type="text" maxlength="160" data-q="{esc(chave)}" autocomplete="off" required>'
         out.append(f'<div><label class="lb" for="t{i}">{q}</label>{c}</div>')
     return f"""<section class="sub" id="contato" aria-labelledby="ct-t">
-<p class="kick">Contato</p>
-<h2 id="ct-t">Conte o essencial do seu caso.</h2>
+<div><h2 id="ct-t">Conte o essencial do seu caso.</h2>
 <p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
+<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p></div>
 <form class="subf" method="GET" action="https://wa.me/{WHATSAPP}" data-tri="{assunto}">
 {"".join(out)}
 <button class="btn p" type="submit">Abrir no WhatsApp</button>
 </form>
-<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p>
 </section>
 {TRI_JS}"""
 
@@ -397,6 +444,14 @@ def lista_guias(up=""):
 def guia(g):
     d, url = 2, f"{BASE}/guias/{g['slug']}/"
     corpo = (FONTE / "guias" / f"{g['slug']}.html").read_text(encoding="utf-8").strip()
+    itens = []
+
+    def ancora(m):
+        k = f"p{len(itens) + 1}"
+        itens.append((k, m.group(1)))
+        return f'<h2 id="{k}">{m.group(1)}</h2>'
+    corpo = re.sub(r"<h2>(.*?)</h2>", ancora, corpo)
+    toc = "".join(f'<a href="#{k}">{t}</a>' for k, t in itens if t != "Base consultada")
     corpo = re.sub(r'href="\{G\}([^"]+)"', lambda m: f'href="{link("../" + m.group(1))}"', corpo)
     data = f"{g['data']}T09:00:00-03:00"
     og = f"guia-{g['slug']}.jpg"
@@ -414,7 +469,7 @@ def guia(g):
     ir = '<div class="acts"><a class="btn" href="#contato">Falar sobre o seu caso</a></div>' if WHATSAPP else ""
     html = head(g["seo_titulo"], g["seo_descricao"], url, d, og, g["titulo"], "article",
                 f'<meta property="article:published_time" content="{data}">', ld) + topbar(d, "guias") + f"""
-<main class="wrap"><article class="col">
+<main class="wrap guia"><nav class="toc" aria-label="Neste guia"><p>Neste guia</p>{toc}</nav><article>
 <p class="crumbs"><a href="{link('../../')}">Início</a> › <a href="{link('../')}">Guias</a> › {g['tema']}</p>
 <div class="mast"><span>Guia</span><span>{g['tema']}</span></div>
 <h1 class="g">{g['titulo']}</h1>
@@ -573,36 +628,38 @@ def lista():
     write("business-letter/index.html", html)
 
 
+SOBRE = """<p class="lead">Antes de falar de lei, eu entendo como o negócio funciona: quem vende, quem recebe, quem entrega e onde o risco aparece.</p>
+<p>Sou Vinicius de Oliveira, advogado formado pela PUC Minas e inscrito na OAB/MG sob o nº 219.408. Atendo empresas e operações digitais a partir de Belo Horizonte.</p>
+<p>Meu escritório também cresceu pela internet. Sei como é depender de anúncio e de plataforma para trabalhar. Por isso, a entrega aqui é direta: o que está em risco, o que fazer e em que ordem.</p>"""
+
+
 def inicio():
     url = f"{BASE}/"
-    title = f"{MARCA} | Vinicius de Oliveira, OAB/MG 219.408"
-    desc = "Advocacia empresarial preventiva e estratégica em Belo Horizonte/MG: estrutura societária, contratos, relações de trabalho e de consumo, operações digitais."
+    title = f"{MARCA} | Advogado empresarial em Belo Horizonte"
+    desc = "Advocacia para empresas e operações digitais em Belo Horizonte/MG: bloqueio de saldo e de contas, contratos, sócios, trabalho, consumo e acompanhamento mensal."
     ld = {"@context": "https://schema.org", "@graph": [ORG, PERSON,
           {"@type": "WebSite", "@id": f"{BASE}/#site", "name": MARCA, "url": url,
            "inLanguage": "pt-BR", "publisher": {"@id": f"{BASE}/#org"}}]}
+    guias = "".join(f'<a href="{link("guias/" + g["slug"] + "/")}"><b>{g["titulo"]}</b><span>{g["resumo"]}</span><i>Ler o guia</i></a>' for g in GUIAS[:3])
+    atua = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in ATUACAO)
+    cards = "".join(card(0, e, link("business-letter/" + e["slug"] + "/")) for e in EDICOES[:2])
     html = head(title, desc, url, 0, ULTIMA["og_imagem"], og_alt(ULTIMA), jsonld=ld) + topbar(0) + f"""
-<main class="wrap"><div class="col">
-<div class="mast" style="margin-top:40px"><span>Advocacia Empresarial</span><span>Belo Horizonte / MG</span></div>
-<h1>{MARCA}</h1>
-<p class="lead">Direito empresarial preventivo e estratégico para empresas e operações digitais: estrutura societária, contratos, relações de trabalho e de consumo.</p>
-<p class="who">Vinicius de Oliveira · OAB/MG 219.408</p>
-{'<div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a></div>' if WHATSAPP else ''}
-<section>
-<p class="kick">Guias</p>
-{lista_guias()}
-</section>
-<section>
-<p class="kick">Atuação</p>
-<ul class="lst">{''.join(f'<li><div><b>{a}</b><span>{b}</span></div></li>' for a, b in ATUACAO)}</ul>
-</section>
-<section>
-<p class="kick">The Business Letter</p>
-<div>{card(0, ULTIMA, link('business-letter/' + ULTIMA['slug'] + '/'))}</div>
-<div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>
-</section>
-{inscricao(0)}
-{triagem("geral")}
-</div></main>
+<main class="wrap">
+<div class="hero"><div>
+<h1>Advocacia para empresas e operações digitais.</h1>
+<p class="lead">Contratos, sócios, equipe, clientes e meios de pagamento. Estruturo antes do problema e atuo quando ele já chegou.</p>
+<div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a><a class="btn" href="{link('guias/')}">Ver os guias</a></div>
+<p class="who">Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</p>
+</div>
+<figure class="foto"><picture><source type="image/webp" srcset="assets/img/vinicius-abertura.webp"><img src="assets/img/vinicius-abertura.jpg" width="1200" height="1440" alt="Vinicius de Oliveira, de terno e óculos escuros, conversando e gesticulando com as mãos" fetchpriority="high"></picture></figure>
+</div>
+<section class="faixa"><h2>Quando a operação trava</h2><div class="g3">{guias}</div></section>
+<section class="faixa lado"><h2>Onde eu atuo</h2><ul class="at">{atua}</ul></section>
+<section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1375" alt="Vinicius de Oliveira, de terno, sorrindo e acenando em uma escadaria" decoding="async"></picture></figure><div class="sobre"><h2>Sobre</h2>{SOBRE}</div></section>
+<section class="faixa"><h2>The Business Letter</h2><div class="g2">{cards}</div>
+<div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>{inscricao(0)}</section>
+<div class="faixa duas">{triagem("geral")}</div>
+</main>
 """ + foot(0)
     write("index.html", html)
 
@@ -746,7 +803,7 @@ def privacidade():
          "<p>Este site não usa cookies de publicidade nem ferramentas de análise de visitas.</p>"),
     ]
     pagina_legal("privacidade/", 1, "pt", f"Aviso de privacidade | {MARCA}",
-                 "Como a VMO Advocacia Empresarial trata o e-mail de quem assina a The Business Letter: finalidade, "
+                 "Como a VMO Advocacia trata o e-mail de quem assina a The Business Letter: finalidade, "
                  "base legal, onde os dados ficam e seus direitos.",
                  "Aviso de privacidade", "Como é tratado o e-mail de quem assina a The Business Letter.",
                  secoes, f"Atualizado em {PRIVACIDADE_DATA[1]}.")
@@ -788,7 +845,7 @@ def privacy_en():
          "<p>This site does not use advertising cookies or visitor analytics tools.</p>"),
     ]
     pagina_legal("en/privacy/", 2, "en", f"Privacy notice | {MARCA}",
-                 "How VMO Advocacia Empresarial handles the email addresses of The Business Letter subscribers: "
+                 "How VMO Advocacia handles the email addresses of The Business Letter subscribers: "
                  "purpose, legal basis, storage and your rights.",
                  "Privacy notice", "How the email addresses of The Business Letter subscribers are handled.",
                  secoes, f"Last updated {PRIVACIDADE_DATA[2]}.")
@@ -816,7 +873,7 @@ def extras():
     write("CNAME", f"{DOMINIO}\n")
     write(".nojekyll", "")
     write("404.html", f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página não encontrada | VMO</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><style>{CSS.replace('{F}', '')}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia Empresarial</span></a><nav class="nav"><a href="/guias/">Guias</a><a href="/business-letter/">Business Letter</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia</span></a><nav class="nav"><a href="/guias/">Guias</a><a href="/business-letter/">Business Letter</a></nav></div></header>
 <main class="wrap"><div class="col"><div class="mast" style="margin-top:40px"><span>Erro 404</span><span>VMO</span></div><h1>Página não encontrada.</h1><p class="dek">O endereço pode ter mudado. As edições estão reunidas na Business Letter.</p><div class="acts"><a class="btn p" href="/business-letter/">Ir para a Business Letter</a><a class="btn" href="/">Início</a></div></div></main></body></html>
 """)
 

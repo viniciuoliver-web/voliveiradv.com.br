@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Vinicius de Oliveira">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="VMO Advocacia Empresarial">
+<meta property="og:site_name" content="VMO Advocacia">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Saldo bloqueado no gateway ou subadquirente: o que fazer">
 <meta property="og:description" content="Gateway ou subadquirente reteve o saldo das suas vendas? Veja o que pedir por escrito, que provas separar, os limites da retenção e os caminhos possíveis.">
@@ -30,7 +30,7 @@
    COLOUR and TYPE: branco e preto, cinzas de apoio; Inter variável
    LAYOUT: coluna de leitura de 720px, faixas de número com fio fino */
 @font-face{font-family:"Inter";src:url("../../assets/fonts/inter-var-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--mut:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#dcdcdc,#2c2c2c);--inv:light-dark(#111111,#f1f1f1);--invink:light-dark(#ffffff,#111111)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--azul:light-dark(#071426,#f1f1f1);--lar:#e65a1e;--larx:light-dark(#c94717,#ff8a55);--mut:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#dcdcdc,#2c2c2c);--inv:light-dark(#111111,#f1f1f1);--invink:light-dark(#ffffff,#111111)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -44,12 +44,12 @@ img{display:block;max-width:100%;height:auto}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
 .brand b{font-size:24px;font-weight:800;letter-spacing:-.02em}
-.brand span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.brand span{font-size:15px;font-weight:600;color:var(--mut)}
 .nav a{font-size:14px;font-weight:600;text-decoration:none;padding:12px 0;display:inline-block}
 .nav a[aria-current]{text-decoration:underline}
 .crumbs{font-size:13px;color:var(--mut);margin:22px 0 0}
 .crumbs a{color:var(--mut)}
-.kick{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+.kick{font-size:15px;font-weight:700;margin:0 0 14px}
 h1,h2{text-wrap:balance;letter-spacing:-.025em;margin:0}
 h1{font-size:clamp(38px,6.2vw,62px);line-height:1.03;font-weight:800}
 h1.g{font-size:clamp(34px,5.4vw,52px);line-height:1.06}
@@ -57,13 +57,13 @@ h2{font-size:clamp(26px,3.6vw,34px);line-height:1.12;font-weight:750}
 .dek{font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:var(--mut);margin:18px 0 0}
 .by{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
 .by strong{color:var(--ink);font-weight:600}
-.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 26px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.mast{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--mut);margin:34px 0 26px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 figure{margin:36px 0 0}
-figcaption{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+figcaption{font-size:12px;font-weight:600;color:var(--mut);margin-top:10px}
 .stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 36px;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:24px 0;margin:36px 0 0}
 .stat .n{font-size:clamp(40px,6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .stat p{margin:0;font-size:13px;line-height:1.5;color:var(--mut)}
-.stat p b{display:block;color:var(--ink);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.stat p b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 .norma{font-size:14px;line-height:1.55;color:var(--mut);margin:14px 0 0}
 section{margin:44px 0 0}
 section p{margin:14px 0 0}
@@ -74,7 +74,7 @@ section li{margin:10px 0 0;padding-left:.2em}
 .pull{font-size:clamp(20px,2.6vw,24px);line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:28px 0 0;padding-left:18px;border-left:3px solid var(--ink)}
 .cen{border-top:1px solid var(--rule);padding:22px 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px 32px;align-items:start}
 .cen:last-of-type{border-bottom:1px solid var(--rule)}
-.cen .l{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.cen .l{font-size:15px;font-weight:700;color:var(--mut);margin:0 0 6px}
 .cen .v{font-size:clamp(34px,5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap;margin:0}
 .cen p{margin:0;font-size:16px}
 .box{background:var(--inv);color:var(--invink);padding:22px 24px;margin:28px 0 0}
@@ -88,10 +88,10 @@ details .in{padding:0 18px 18px}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
-thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);font-weight:700}
+thead th{font-size:12px;color:var(--mut);font-weight:700}
 tr.t td{font-weight:750;border-bottom:0}
 .diag{border-top:2px solid var(--ink);margin:30px 0 0;padding-top:16px}
-.diag b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.diag b{display:block;font-size:15px}
 .diag span{display:block;font-size:15px;margin-top:4px}
 .disc{font-size:13px;color:var(--mut);margin:18px 0 0}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 0}
@@ -101,7 +101,7 @@ tr.t td{font-weight:750;border-bottom:0}
 .card:last-child{border-bottom:1px solid var(--rule)}
 .card h3{font-size:clamp(24px,3.2vw,30px);line-height:1.12;letter-spacing:-.02em;margin:6px 0 0;text-wrap:balance}
 .card p{margin:10px 0 0;color:var(--mut);font-size:16px}
-.card .meta{display:block;line-height:1.5;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.card .meta{display:block;line-height:1.5;font-size:15px;font-weight:700;color:var(--mut)}
 .card .go{display:inline-block;margin-top:14px;font-size:15px;font-weight:650;text-decoration:underline}
 .lead{font-size:clamp(19px,2.3vw,22px);line-height:1.5;margin:18px 0 0}
 .who{font-size:15px;color:var(--mut);margin:16px 0 0}
@@ -117,7 +117,7 @@ tr.t td{font-weight:750;border-bottom:0}
 .subf input[type=email],.subf .tx{display:block;width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:0}
 .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer}
 .ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--ink)}
-.subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:15px;font-weight:650;border-radius:0}
+.subf .btn{justify-self:start;cursor:pointer;font:inherit;font-size:16px;font-weight:650;border-radius:6px}
 .subf .btn[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{margin:0;font-size:14px;font-weight:600}
@@ -134,21 +134,69 @@ tr.t td{font-weight:750;border-bottom:0}
 .legal section p,.legal section li{font-size:16px}
 @media(max-width:600px){.nav{gap:16px}.nav a{font-size:13.5px}body{font-size:16.5px}.stat,.cen,.card{grid-template-columns:minmax(0,1fr)}.brand span{display:none}th,td{padding:8px 5px;font-size:13px}}
 @media print{.top,.foot,.acts,.crumbs{display:none}details{border:0}details>*{display:block}}
+/* Marca: azul nos títulos, laranja nos detalhes */
+h1,h2,h3,.lst b,.brand{color:var(--azul)}
+.wrap{max-width:1240px}
+.brand{gap:7px}.brand b{letter-spacing:-.02em}.brand span{display:inline;font-size:24px;font-weight:500;color:var(--azul);letter-spacing:-.02em}
+.top .wrap{min-height:76px}
+.nav{align-items:center;gap:30px}.nav a{font-size:16px;font-weight:600}
+.nav a:hover,.foot a:hover{color:var(--larx)}.nav a[aria-current]{text-decoration-color:var(--lar);text-decoration-thickness:2px;text-underline-offset:7px}
+.nav a.ct{background:#c94717;color:#fff;padding:11px 20px;border-radius:6px}.nav a.ct:hover{background:#a93a10;color:#fff}
+.btn,.sub,.subf select,.subf input[type=email],.subf .tx{border-radius:6px}
+.btn{min-height:50px;padding:0 24px;font-size:16px}.btn:hover{border-color:var(--larx);color:var(--larx)}
+.btn.p{background:#c94717;border-color:#c94717;color:#fff}.btn.p:hover{background:#a93a10;border-color:#a93a10;color:#fff}
+article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
+.pull{border-left-color:var(--lar)}
+.foot{border:0;background:#071426}.foot .wrap{padding-top:34px;padding-bottom:38px;font-size:15px;color:#c9d1dc}.foot a{color:#fff}.foot a:hover{color:#ff8a55}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,92px);align-items:center;padding:clamp(28px,5vw,68px) 0 clamp(34px,5vw,76px)}
+.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.03}
+.hero .lead{max-width:33em;color:var(--mut)}
+.hero .who{margin-top:26px}
+.foto{position:relative;margin:0;padding:0 26px 26px 0}
+.foto::before{content:"";position:absolute;right:0;bottom:0;width:58%;height:64%;background:var(--lar);border-radius:6px}
+.foto img{position:relative;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:50% 0;border-radius:6px}
+.faixa{border-top:1px solid var(--rule);padding:clamp(40px,5.5vw,76px) 0;margin:0}
+.faixa>h2{margin-bottom:32px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
+.g3 a{display:flex;flex-direction:column;text-decoration:none;border-top:3px solid var(--azul);padding:22px 0 8px}
+.g3 a:hover{border-top-color:var(--lar)}
+.g3 b{font-size:23px;line-height:1.22;letter-spacing:-.02em;color:var(--azul)}
+.g3 span{color:var(--mut);font-size:16.5px;margin:12px 0 18px}
+.g3 i{font-style:normal;font-weight:650;color:var(--larx);margin-top:auto}
+.lado{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:28px clamp(32px,6vw,92px);align-items:start}
+.lado>*{margin:0}
+.at{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;list-style:none;padding:0;margin:0}
+.at li{margin:0;padding:0}.at b{display:block;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:var(--azul)}
+.at span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
+.sobre p{margin:0 0 16px}.sobre .lead{color:var(--azul);font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
+.eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:center}.eu figure{margin:0}.eu img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.eu h2{margin:0 0 22px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.g2 .card{display:block;border:0;padding:0}.g2 .card img{border-radius:6px}.g2 .card>div{margin-top:18px}.card .go{color:var(--larx)}
+.faixa .acts{margin-top:32px}
+.duas .sub{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px clamp(32px,6vw,92px);align-items:start}
+.duas .sub{border:0;padding:0;margin:0;scroll-margin-top:40px}
+.duas .subf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0}
+.duas .subf .btn,.duas .subf .larga{grid-column:1/-1}
+@media(min-width:1000px){.guia{display:grid;grid-template-columns:240px minmax(0,720px);gap:0 72px;justify-content:center;align-items:start}.guia .toc{position:sticky;top:28px;margin-top:64px}}
+.toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
+@media(max-width:999px){.toc{display:none}}
+@media(max-width:860px){.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:320px}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voliveiradv.com.br/#org", "name": "VMO Advocacia Empresarial", "url": "https://voliveiradv.com.br/", "logo": {"@type": "ImageObject", "url": "https://voliveiradv.com.br/assets/img/vmo-logo.png", "width": 512, "height": 512}, "founder": {"@id": "https://voliveiradv.com.br/#vinicius"}}, {"@type": "Person", "@id": "https://voliveiradv.com.br/#vinicius", "name": "Vinicius de Oliveira", "jobTitle": "Advogado", "description": "Advogado inscrito na OAB/MG sob o nº 219.408", "worksFor": {"@id": "https://voliveiradv.com.br/#org"}, "address": {"@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/vinicius.deoliver/"]}, {"@type": "Article", "@id": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/#article", "headline": "Saldo bloqueado no gateway: o que fazer", "description": "Gateway ou subadquirente reteve o saldo das suas vendas? Veja o que pedir por escrito, que provas separar, os limites da retenção e os caminhos possíveis.", "image": ["https://voliveiradv.com.br/assets/img/guia-saldo-bloqueado-gateway-subadquirente.jpg"], "datePublished": "2026-12-24T09:00:00-03:00", "dateModified": "2026-12-24T09:00:00-03:00", "author": {"@id": "https://voliveiradv.com.br/#vinicius"}, "publisher": {"@id": "https://voliveiradv.com.br/#org"}, "mainEntityOfPage": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/", "url": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/", "inLanguage": "pt-BR", "articleSection": "Meios de pagamento", "keywords": ["saldo bloqueado", "subadquirente", "gateway de pagamento", "chargeback", "retenção de valores"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://voliveiradv.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://voliveiradv.com.br/guias/"}, {"@type": "ListItem", "position": 3, "name": "Saldo bloqueado no gateway: o que fazer", "item": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voliveiradv.com.br/#org", "name": "VMO Advocacia", "url": "https://voliveiradv.com.br/", "logo": {"@type": "ImageObject", "url": "https://voliveiradv.com.br/assets/img/vmo-logo.png", "width": 512, "height": 512}, "founder": {"@id": "https://voliveiradv.com.br/#vinicius"}}, {"@type": "Person", "@id": "https://voliveiradv.com.br/#vinicius", "name": "Vinicius de Oliveira", "jobTitle": "Advogado", "description": "Advogado inscrito na OAB/MG sob o nº 219.408", "worksFor": {"@id": "https://voliveiradv.com.br/#org"}, "address": {"@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/vinicius.deoliver/"]}, {"@type": "Article", "@id": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/#article", "headline": "Saldo bloqueado no gateway: o que fazer", "description": "Gateway ou subadquirente reteve o saldo das suas vendas? Veja o que pedir por escrito, que provas separar, os limites da retenção e os caminhos possíveis.", "image": ["https://voliveiradv.com.br/assets/img/guia-saldo-bloqueado-gateway-subadquirente.jpg"], "datePublished": "2026-12-24T09:00:00-03:00", "dateModified": "2026-12-24T09:00:00-03:00", "author": {"@id": "https://voliveiradv.com.br/#vinicius"}, "publisher": {"@id": "https://voliveiradv.com.br/#org"}, "mainEntityOfPage": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/", "url": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/", "inLanguage": "pt-BR", "articleSection": "Meios de pagamento", "keywords": ["saldo bloqueado", "subadquirente", "gateway de pagamento", "chargeback", "retenção de valores"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://voliveiradv.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://voliveiradv.com.br/guias/"}, {"@type": "ListItem", "position": 3, "name": "Saldo bloqueado no gateway: o que fazer", "item": "https://voliveiradv.com.br/guias/saldo-bloqueado-gateway-subadquirente/"}]}]}</script>
 </head>
 <body><header class="top"><div class="wrap">
-<a class="brand" href="../../"><b>VMO</b><span>Advocacia Empresarial</span></a>
-<nav class="nav" aria-label="Principal"><a href="../../guias/" aria-current="page">Guias</a><a href="../../business-letter/">Business Letter</a><a href="../../#contato">Contato</a></nav>
+<a class="brand" href="../../"><b>VMO</b><span>Advocacia</span></a>
+<nav class="nav" aria-label="Principal"><a href="../../#sobre">Sobre</a><a href="../../guias/" aria-current="page">Guias</a><a href="../../business-letter/">Business Letter</a><a href="../../#contato" class="ct">Contato</a></nav>
 </div></header>
-<main class="wrap"><article class="col">
+<main class="wrap guia"><nav class="toc" aria-label="Neste guia"><p>Neste guia</p><a href="#p1">O que fazer primeiro</a><a href="#p2">Descubra quem está com o dinheiro</a><a href="#p3">Até onde vai a retenção</a><a href="#p4">Sinais de que a retenção pode ser questionada</a><a href="#p5">Os caminhos, em ordem</a><a href="#p6">Para não depender de um só saldo</a></nav><article>
 <p class="crumbs"><a href="../../">Início</a> › <a href="../">Guias</a> › Meios de pagamento</p>
 <div class="mast"><span>Guia</span><span>Meios de pagamento</span></div>
 <h1 class="g">Saldo bloqueado no gateway: o que fazer</h1>
 <p class="dek">Os primeiros passos quando o gateway ou a subadquirente retém o dinheiro das suas vendas, e o que a empresa de pagamento precisa explicar.</p>
 <p class="by"><span>Por <strong>Vinicius de Oliveira</strong> · OAB/MG 219.408</span><time datetime="2026-12-24">24 de dezembro de 2026</time><span>Leitura de 5 min</span></p>
 <div class="acts"><a class="btn" href="#contato">Falar sobre o seu caso</a></div>
-<section><h2>O que fazer primeiro</h2>
+<section><h2 id="p1">O que fazer primeiro</h2>
 <ol>
 <li><b>Guarde o aviso.</b> Salve o e-mail ou a tela do painel com data, hora e a cláusula citada.</li>
 <li><b>Baixe os extratos.</b> Saldo disponível, saldo retido, agenda de recebimentos e contestações abertas. O acesso ao painel pode cair depois.</li>
@@ -156,16 +204,16 @@ tr.t td{font-weight:750;border-bottom:0}
 <li><b>Separe a prova da operação.</b> Pedidos, notas fiscais, comprovantes de entrega ou de acesso, conversas com clientes e política de reembolso.</li>
 <li><b>Evite atalhos.</b> Passar as vendas para o CNPJ de um terceiro ou abrir outra conta para contornar o bloqueio costuma agravar a suspeita.</li>
 </ol></section>
-<section><h2>Descubra quem está com o dinheiro</h2>
+<section><h2 id="p2">Descubra quem está com o dinheiro</h2>
 <p>O <b>gateway</b> transmite os dados da venda. A <b>subadquirente</b> recebe o valor e repassa ao lojista. Muitas empresas fazem as duas coisas, e às vezes há mais de uma na cadeia. O pedido precisa chegar a quem de fato retém o saldo: confira o contrato, o extrato e o CNPJ que aparece nos repasses.</p></section>
-<section><h2>Até onde vai a retenção</h2>
+<section><h2 id="p3">Até onde vai a retenção</h2>
 <ul>
 <li><b>Suspeita permite analisar.</b> A empresa de pagamento tem deveres de segurança e pode bloquear por cautela. A discussão começa quando não há motivo, prazo nem proporção.</li>
 <li><b>O saldo não é dela.</b> O dinheiro mantido em conta de pagamento forma patrimônio separado do patrimônio da instituição (Lei nº 12.865/2013, art. 12, I). A lei também impõe segurança e transparência no atendimento ao usuário (art. 7º, IV).</li>
 <li><b>No Pix, há prazo.</b> O bloqueio cautelar por suspeita de fraude dura no máximo 72 horas e deve ser comunicado de imediato a quem recebeu (Regulamento do Pix, art. 39-B). A regra que limitava essa medida a contas de pessoas naturais foi revogada pela Resolução BCB nº 506/2025. O prazo vale para o Pix, não para vendas no cartão.</li>
 <li><b>Chargeback não é culpa automática do lojista.</b> Para o STJ, ele só responde por inteiro quando descumpre seus deveres contratuais e sua conduta é decisiva para a fraude (REsp 2.180.780/SP). Nesse mesmo caso o lojista perdeu, porque entregou a mercadoria a quem não era o comprador cadastrado nem o titular do cartão.</li>
 </ul></section>
-<section><h2>Sinais de que a retenção pode ser questionada</h2>
+<section><h2 id="p4">Sinais de que a retenção pode ser questionada</h2>
 <ul>
 <li>O aviso cita “comportamento atípico” e não aponta nenhuma transação.</li>
 <li>Não há prazo para terminar a análise, ou o prazo é renovado sem resposta.</li>
@@ -173,32 +221,31 @@ tr.t td{font-weight:750;border-bottom:0}
 <li>Os documentos foram entregues e ninguém disse o que faltou.</li>
 </ul>
 <p>Nenhum desses pontos decide a questão sozinho. O que pesa é o conjunto de provas, e a versão da empresa de pagamento também conta.</p></section>
-<section><h2>Os caminhos, em ordem</h2>
+<section><h2 id="p5">Os caminhos, em ordem</h2>
 <ol>
 <li><b>Resposta organizada no próprio canal,</b> com os documentos numerados e um pedido claro.</li>
 <li><b>Notificação extrajudicial,</b> que fixa prazo e delimita o que está em discussão.</li>
 <li><b>Reclamação no Banco Central,</b> quando a instituição é supervisionada por ele. O registro cobra resposta da instituição, mas o Banco Central não julga o caso individual.</li>
 <li><b>Ação judicial.</b> O pedido de urgência depende de elementos que mostrem a probabilidade do direito e o risco da demora (CPC, art. 300), como folha de pagamento, fornecedores e pedidos parados.</li>
 </ol></section>
-<section><h2>Para não depender de um só saldo</h2>
+<section><h2 id="p6">Para não depender de um só saldo</h2>
 <ul>
 <li>Leia as cláusulas de retenção, reserva e encerramento antes de migrar o volume de vendas.</li>
 <li>Avise a empresa de pagamento antes de um lançamento ou pico de vendas.</li>
 <li>Mantenha um segundo meio de recebimento já aprovado, no mesmo CNPJ.</li>
 <li>Arquive a prova de entrega ou de acesso de cada venda desde o primeiro dia.</li>
 </ul></section>
-<section><h2>Base consultada</h2>
+<section><h2 id="p7">Base consultada</h2>
 <p class="notes">Lei nº 12.865/2013, arts. 7º, 12 e 12-A · Regulamento do Pix (anexo à Resolução BCB nº 1/2020), art. 39-B, com a alteração da Resolução BCB nº 506/2025 · Código de Processo Civil, art. 300 · STJ, 3ª Turma, REsp 2.180.780/SP, rel. min. Ricardo Villas Bôas Cueva.</p>
 <p class="disc">Conteúdo informativo, atualizado em 24 de dezembro de 2026. Não substitui a análise do caso concreto.</p></section>
 <section class="sub" id="contato" aria-labelledby="ct-t">
-<p class="kick">Contato</p>
-<h2 id="ct-t">Conte o essencial do seu caso.</h2>
+<div><h2 id="ct-t">Conte o essencial do seu caso.</h2>
 <p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
+<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: (31) 99202-9293.</p></div>
 <form class="subf" method="GET" action="https://wa.me/5531992029293" data-tri="Saldo bloqueado">
 <div><label class="lb" for="t1">Qual empresa reteve o valor?</label><input class="tx" id="t1" type="text" maxlength="160" data-q="Qual empresa reteve o valor?" autocomplete="off" required></div><div><label class="lb" for="t2">Valor retido</label><select id="t2" data-q="Valor retido:"><option value="">Selecione</option><option>Até R$ 10 mil</option><option>De R$ 10 mil a R$ 50 mil</option><option>De R$ 50 mil a R$ 200 mil</option><option>Acima de R$ 200 mil</option></select></div><div><label class="lb" for="t3">Há quanto tempo?</label><select id="t3" data-q="Há quanto tempo?"><option value="">Selecione</option><option>Menos de 72 horas</option><option>De 3 a 10 dias</option><option>De 11 a 30 dias</option><option>Mais de 30 dias</option></select></div><div><label class="lb" for="t4">Informaram o motivo por escrito?</label><select id="t4" data-q="Informaram o motivo por escrito?"><option value="">Selecione</option><option>Sim</option><option>Só mensagem genérica</option><option>Não</option></select></div><div><label class="lb" for="t5">Faturamento mensal da empresa</label><select id="t5" data-q="Faturamento mensal da empresa:"><option value="">Selecione</option><option>Até R$ 20 mil</option><option>De R$ 20 mil a R$ 100 mil</option><option>De R$ 100 mil a R$ 500 mil</option><option>Acima de R$ 500 mil</option></select></div>
 <button class="btn p" type="submit">Abrir no WhatsApp</button>
 </form>
-<p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: (31) 99202-9293.</p>
 </section>
 <script>
 document.querySelectorAll('form[data-tri]').forEach(function(f){f.addEventListener('submit',function(ev){
@@ -209,7 +256,7 @@ location.href=f.action+'?text='+encodeURIComponent(t.join('\n'))})});
 <section><p class="kick">Outros guias</p><ul class="lst"><li><a href="../conta-suspensa-mercado-livre/"><b>Conta suspensa no Mercado Livre: o que o vendedor pode fazer</b><span>Como recorrer, o dinheiro retido no Mercado Pago e o que o STJ já decidiu.</span></a></li><li><a href="../reclame-aqui-para-empresas/"><b>Reclame Aqui: como responder sem piorar a exposição</b><span>O que escrever, o que evitar e quando faz sentido pedir a retirada.</span></a></li></ul></section>
 </article></main>
 <footer class="foot"><div class="wrap">
-<span>VMO Advocacia Empresarial · Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</span>
+<span>VMO Advocacia · Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</span>
 <span><a href="https://wa.me/5531992029293" rel="noopener">WhatsApp (31) 99202-9293</a> · <a href="https://www.instagram.com/vinicius.deoliver/" rel="me noopener">Instagram</a></span>
 </div></footer>
 </body>
