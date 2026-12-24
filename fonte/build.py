@@ -717,7 +717,7 @@ def inicio():
 </div>
 <section class="faixa" id="escritorio"><div class="intro"><h2>O escritório</h2><p class="lead">A VMO Advocacia atende empresas tradicionais e operações digitais. O trabalho começa pelo negócio: como ele vende, recebe, contrata e cresce. A partir daí, a estratégia jurídica passa a fazer parte da gestão.</p></div></section>
 <section class="faixa" id="atuacao"><h2>Áreas de atuação</h2><ul class="at a3">{atua}</ul>
-<div class="equipe"><h3>Equipe</h3><p>O escritório reúne advogados das áreas cível, trabalhista, criminal e tributária estratégica. Cada demanda é conduzida por quem atua na matéria, sob uma única coordenação.</p></div></section>
+<div class="equipe"><h3>Equipe</h3><p>O escritório atua com advogados parceiros nas áreas cível, trabalhista, criminal e tributária estratégica. Cada demanda é conduzida por quem atua na matéria, sob a coordenação de Vinicius de Oliveira.</p></div></section>
 <section class="faixa" id="metodo"><h2>Método VMO</h2><ol class="met">{metodo}</ol></section>
 {painel()}
 <section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1375" alt="Vinicius de Oliveira, de terno, sorrindo e acenando em uma escadaria" decoding="async"></picture></figure><div class="sobre"><h2>Vinicius de Oliveira</h2>{SOBRE}</div></section>
