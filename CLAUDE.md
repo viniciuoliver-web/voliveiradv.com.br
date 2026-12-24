@@ -61,3 +61,6 @@ Prévia com tudo ligado (inscrição, inglês e LinkedIn de exemplo): acrescente
 - Imagem de compartilhamento: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 fonte/ferramentas/og_guias.py`.
 - Contato: chaves `WHATSAPP` e `WHATSAPP_EXIBIDO`. A triagem monta a mensagem no aparelho do visitante; nada é gravado.
 - Nunca citar nem insinuar caso de cliente. Sem promessa de resultado e sem valores.
+
+## Google Search Console
+- `docs/googlee9a6de8556697a22.html` comprova a propriedade do site. Não remover.
