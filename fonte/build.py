@@ -197,7 +197,7 @@ tr.t td{font-weight:750;border-bottom:0}
 /* Marca: azul nos títulos, laranja nos detalhes */
 h1,h2,h3,.lst b,.brand{color:var(--azul)}
 .wrap{max-width:1240px}
-.brand{gap:7px}.brand b{letter-spacing:-.02em}.brand span{display:inline;font-size:24px;font-weight:500;color:var(--azul);letter-spacing:-.02em}
+.brand{gap:8px}.brand i{display:inline-block;width:.27em;height:.27em;background:var(--lar);margin-left:.1em}.brand b{letter-spacing:-.02em}.brand span{display:inline;font-size:24px;font-weight:500;color:var(--azul);letter-spacing:-.02em}
 .top .wrap{min-height:76px}
 .nav{align-items:center;gap:30px}.nav a{font-size:16px;font-weight:600}
 .nav a:hover,.foot a:hover{color:var(--larx)}.nav a[aria-current]{text-decoration-color:var(--lar);text-decoration-thickness:2px;text-underline-offset:7px}
@@ -208,13 +208,18 @@ h1,h2,h3,.lst b,.brand{color:var(--azul)}
 article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .pull{border-left-color:var(--lar)}
 .foot{border:0;background:#071426}.foot .wrap{padding-top:34px;padding-bottom:38px;font-size:15px;color:#c9d1dc}.foot a{color:#fff}.foot a:hover{color:#ff8a55}
-.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,4.5vw,68px);align-items:center;padding:clamp(28px,5vw,68px) 0 clamp(34px,5vw,76px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,4.5vw,68px);align-items:center;padding:clamp(28px,5.4vw,84px) 0 clamp(44px,6.5vw,104px)}
 .hero h1{font-size:clamp(38px,4.5vw,62px);line-height:1.03}
 .hero .lead{max-width:33em;color:var(--mut)}
 .hero .who{margin-top:26px}
-.foto{position:relative;margin:0;padding:0 26px 26px 0}
-.foto::before{content:"";position:absolute;right:0;bottom:0;width:58%;height:64%;background:var(--lar);border-radius:6px}
-.foto img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;border-radius:6px}
+.hero{position:relative}
+.hero>*{position:relative}
+.ceu{position:absolute!important;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:linear-gradient(to bottom,transparent 72%,var(--bg)),linear-gradient(100deg,var(--bg) 22%,light-dark(#dfe9f5,#0c1b30) 48%,light-dark(#a9c3e2,#12294a) 78%,light-dark(#7f9fc8,#1a3a66))}
+.ceu::after{content:"";position:absolute;inset:0;background:url("{F}/assets/img/predios.svg") right bottom/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 24%,#000 58%),linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(90deg,transparent 24%,#000 58%),linear-gradient(to bottom,#000 70%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect}
+:root[data-theme=dark] .ceu::after{opacity:.2}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ceu::after{opacity:.2}}
+.hero+.faixa{border-top:0}
+.foto{margin:0}
+.foto img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;border-radius:4px;border:8px solid rgb(255 255 255/.72);box-shadow:0 34px 70px -28px rgb(7 20 38/.55)}
 .faixa{border-top:1px solid var(--rule);padding:clamp(40px,5.5vw,76px) 0;margin:0}
 .faixa>h2{margin-bottom:32px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
@@ -258,8 +263,8 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 @media(min-width:1000px){.guia{display:grid;grid-template-columns:240px minmax(0,720px);gap:0 72px;justify-content:center;align-items:start}.guia .toc{position:sticky;top:28px;margin-top:64px}}
 .toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
 @media(max-width:999px){.toc{display:none}}
-@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.intro,.equipe{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:520px}}
-@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.met{gap:26px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
+@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.intro,.equipe{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:520px}.ceu{background:linear-gradient(to bottom,var(--bg) 34%,light-dark(#cfdef0,#10233f) 66%,light-dark(#a9c3e2,#16305a) 84%,var(--bg))}.ceu::after{-webkit-mask-image:linear-gradient(to bottom,transparent 30%,#000 62%,#000 82%,transparent 98%);mask-image:linear-gradient(to bottom,transparent 30%,#000 62%,#000 82%,transparent 98%)}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.met{gap:26px}.eu img{max-width:300px}}
 """
 
 ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": MARCA, "url": f"{BASE}/",
@@ -328,7 +333,7 @@ def topbar(depth, current=None, lang="pt", outro=None):
         extra_a = f'<a href="{link(up or "./")}#escritorio">Escritório</a><a href="{link(up + "guias/")}"{g}>Guias</a>'
         extra_b = f'<a href="{link(up or "./")}#contato" class="ct">Contato</a>'
     return f"""<header class="top"><div class="wrap">
-<a class="brand" href="{link(up or './')}"><b>VMO</b><span>Advocacia</span></a>
+<a class="brand" href="{link(up or './')}"><b>VMO<i></i></b><span>Advocacia</span></a>
 <nav class="nav" aria-label="{aria}">{extra_a}<a href="{link(bl)}"{cur}>Business Letter</a>{extra_b}{troca}</nav>
 </div></header>"""
 
@@ -705,9 +710,9 @@ def inicio():
     atua = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in ATUACAO)
     metodo = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in METODO)
     cards = "".join(card(0, e, link("business-letter/" + e["slug"] + "/")) for e in EDICOES[:2])
-    html = head(title, desc, url, 0, ULTIMA["og_imagem"], og_alt(ULTIMA), jsonld=ld) + topbar(0) + f"""
+    html = head(title, desc, url, 0, "vmo-og.jpg", "VMO Advocacia: advocacia para empresas e operações digitais", jsonld=ld) + topbar(0) + f"""
 <main class="wrap">
-<div class="hero"><div>
+<div class="hero"><div class="ceu" aria-hidden="true"></div><div>
 <h1>Advocacia para empresas e operações digitais.</h1>
 <p class="lead">A VMO Advocacia une visão jurídica e gestão para estruturar negócios, prevenir riscos e conduzir conflitos.</p>
 <div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a><a class="btn" href="#metodo">Conhecer o método</a></div>
@@ -939,7 +944,7 @@ def extras():
     write("CNAME", f"{DOMINIO}\n")
     write(".nojekyll", "")
     write("404.html", f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página não encontrada | VMO</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><style>{CSS.replace('{F}', '')}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO</b><span>Advocacia</span></a><nav class="nav"><a href="/guias/">Guias</a><a href="/business-letter/">Business Letter</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><b>VMO<i></i></b><span>Advocacia</span></a><nav class="nav"><a href="/guias/">Guias</a><a href="/business-letter/">Business Letter</a></nav></div></header>
 <main class="wrap"><div class="col"><div class="mast" style="margin-top:40px"><span>Erro 404</span><span>VMO</span></div><h1>Página não encontrada.</h1><p class="dek">O endereço pode ter mudado. As edições estão reunidas na Business Letter.</p><div class="acts"><a class="btn p" href="/business-letter/">Ir para a Business Letter</a><a class="btn" href="/">Início</a></div></div></main></body></html>
 """)
 
