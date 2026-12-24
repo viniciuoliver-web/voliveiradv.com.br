@@ -208,13 +208,13 @@ h1,h2,h3,.lst b,.brand{color:var(--azul)}
 article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .pull{border-left-color:var(--lar)}
 .foot{border:0;background:#071426}.foot .wrap{padding-top:34px;padding-bottom:38px;font-size:15px;color:#c9d1dc}.foot a{color:#fff}.foot a:hover{color:#ff8a55}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,92px);align-items:center;padding:clamp(28px,5vw,68px) 0 clamp(34px,5vw,76px)}
-.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.03}
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,4.5vw,68px);align-items:center;padding:clamp(28px,5vw,68px) 0 clamp(34px,5vw,76px)}
+.hero h1{font-size:clamp(38px,4.5vw,62px);line-height:1.03}
 .hero .lead{max-width:33em;color:var(--mut)}
 .hero .who{margin-top:26px}
 .foto{position:relative;margin:0;padding:0 26px 26px 0}
 .foto::before{content:"";position:absolute;right:0;bottom:0;width:58%;height:64%;background:var(--lar);border-radius:6px}
-.foto img{position:relative;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:50% 0;border-radius:6px}
+.foto img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;border-radius:6px}
 .faixa{border-top:1px solid var(--rule);padding:clamp(40px,5.5vw,76px) 0;margin:0}
 .faixa>h2{margin-bottom:32px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
@@ -230,6 +230,24 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .at span{display:block;color:var(--mut);font-size:16.5px;margin-top:6px}
 .sobre p{margin:0 0 16px}.sobre .lead{color:var(--azul);font-weight:600;letter-spacing:-.01em;margin-bottom:22px}
 .eu{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:28px clamp(32px,6vw,92px);align-items:center}.eu figure{margin:0}.eu img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}.eu h2{margin:0 0 22px}
+.intro{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:20px clamp(32px,6vw,92px)}.intro>*{margin:0}.intro .lead{color:var(--azul);font-size:clamp(20px,2.1vw,27px);line-height:1.45}
+.a3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.equipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 44px;border-top:3px solid var(--lar);margin-top:52px;padding-top:24px}.equipe h3{font-size:23px;margin:0;letter-spacing:-.02em}.equipe p{margin:0;font-size:18px;max-width:40em}
+.met{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;counter-reset:m}
+.met li{counter-increment:m;margin:0;padding:22px 0 0;border-top:3px solid var(--azul)}.met li::before{content:counter(m);display:block;font-size:44px;font-weight:800;line-height:1;color:var(--lar);margin-bottom:16px}
+.met b{display:block;font-size:21px;letter-spacing:-.01em;color:var(--azul)}.met span{display:block;color:var(--mut);font-size:16.5px;margin-top:8px}
+.intro .dek{font-size:19px}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,60px);margin-top:36px;align-items:start}
+.pn fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}.pn legend{font-weight:700;color:var(--azul);font-size:18px;padding:0;margin-bottom:12px}
+.pn label{display:flex;gap:13px;align-items:center;border:1.5px solid var(--rule);border-radius:6px;padding:12px 15px;font-size:16.5px;line-height:1.35;cursor:pointer}.pn label:hover{border-color:var(--lar)}
+.pn label:has(input:checked){border-color:var(--lar);font-weight:600}.pn label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.pn input{width:21px;height:21px;flex:none;margin:0;accent-color:#c94717}
+.tela{border:1.5px solid var(--rule);border-radius:6px;padding:clamp(20px,2.6vw,34px)}
+.tot{margin:0 0 20px!important;color:var(--mut)}.tot strong{font-size:52px;line-height:1;font-weight:800;color:var(--larx);letter-spacing:-.03em;margin-right:6px;font-variant-numeric:tabular-nums}
+.br{display:grid;grid-template-columns:128px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:7px 0;font-size:15.5px}.br i{display:block;height:12px;border-radius:6px;background:var(--rule);overflow:hidden}.br b{display:block;height:100%;width:0;background:var(--lar);border-radius:6px;transition:width .35s}.br em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.tela h3{font-size:19px;margin:24px 0 0}.tela ol{margin:10px 0 0;font-size:16px}.tela ol li{margin-top:7px}.tela .btn{margin-top:22px}.btn[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.br b{transition:none}}
+.sobre .cargo{font-size:20px;font-weight:650;color:var(--larx);margin:-8px 0 20px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
 .g2 .card{display:block;border:0;padding:0}.g2 .card img{border-radius:6px}.g2 .card>div{margin-top:18px}.card .go{color:var(--larx)}
 .faixa .acts{margin-top:32px}
@@ -240,8 +258,8 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 @media(min-width:1000px){.guia{display:grid;grid-template-columns:240px minmax(0,720px);gap:0 72px;justify-content:center;align-items:start}.guia .toc{position:sticky;top:28px;margin-top:64px}}
 .toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
 @media(max-width:999px){.toc{display:none}}
-@media(max-width:860px){.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:320px}}
-@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
+@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.intro,.equipe{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:520px}}
+@media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.met{gap:26px}.eu img{max-width:300px}.foto{padding:0 16px 16px 0}}
 """
 
 ORG = {"@type": "Organization", "@id": f"{BASE}/#org", "name": MARCA, "url": f"{BASE}/",
@@ -307,7 +325,7 @@ def topbar(depth, current=None, lang="pt", outro=None):
     extra_a = extra_b = ""
     if lang == "pt":
         g = ' aria-current="page"' if current == "guias" else ""
-        extra_a = f'<a href="{link(up or "./")}#sobre">Sobre</a><a href="{link(up + "guias/")}"{g}>Guias</a>'
+        extra_a = f'<a href="{link(up or "./")}#escritorio">Escritório</a><a href="{link(up + "guias/")}"{g}>Guias</a>'
         extra_b = f'<a href="{link(up or "./")}#contato" class="ct">Contato</a>'
     return f"""<header class="top"><div class="wrap">
 <a class="brand" href="{link(up or './')}"><b>VMO</b><span>Advocacia</span></a>
@@ -397,7 +415,7 @@ TRIAGEM = {
               ("Quantas nos últimos 6 meses?", ["Até 10", "De 11 a 50", "De 51 a 200", "Mais de 200"]),
               ("Alguma já virou processo?", ["Não", "Sim, uma", "Sim, mais de uma"]), FATURA]),
     "geral": ("Contato pelo site", [("Assunto", ["Saldo ou conta bloqueada", "Contratos e parcerias", "Sócios e estrutura societária",
-              "Trabalhista", "Consumidor e reputação", "Acompanhamento jurídico mensal", "Outro"]),
+              "Trabalhista", "Tributário", "Criminal", "Consumidor e reputação", "Acompanhamento jurídico mensal", "Outro"]),
               ("Em uma frase, o que está acontecendo?", None), FATURA]),
 }
 
@@ -424,7 +442,7 @@ def triagem(tipo):
             c = f'<input class="tx" id="t{i}" type="text" maxlength="160" data-q="{esc(chave)}" autocomplete="off" required>'
         out.append(f'<div><label class="lb" for="t{i}">{q}</label>{c}</div>')
     return f"""<section class="sub" id="contato" aria-labelledby="ct-t">
-<div><h2 id="ct-t">Conte o essencial do seu caso.</h2>
+<div><h2 id="ct-t">Fale com o escritório.</h2>
 <p class="dek">As respostas montam a mensagem no seu WhatsApp. Você revisa antes de enviar, e este site não guarda nada.</p>
 <p class="notes">Não envie senhas nem documentos neste primeiro contato. WhatsApp: {WHATSAPP_EXIBIDO}.</p></div>
 <form class="subf" method="GET" action="https://wa.me/{WHATSAPP}" data-tri="{assunto}">
@@ -505,11 +523,18 @@ def guias_indice():
 
 
 ATUACAO = [
-    ("Bloqueio de saldo e de contas", "Gateways, subadquirentes, marketplaces e redes sociais."),
-    ("Contratos da operação", "Parcerias, mentorias, influenciadores, fornecedores e termos de uso."),
-    ("Sócios e estrutura", "Entrada, saída, participação e regras de decisão entre sócios."),
-    ("Trabalho e consumo", "Prevenção, defesa e acordos com equipe e clientes."),
-    ("Acompanhamento mensal", "Monitoramento de processos, revisão de contratos e apoio às decisões do mês."),
+    ("Contratos e operações digitais", "Parcerias, mentorias, influenciadores, plataformas, gateways e termos de uso."),
+    ("Societário", "Entrada e saída de sócios, participação, governança e regras de decisão."),
+    ("Trabalhista", "Prevenção, defesa e acordos nas relações com a equipe."),
+    ("Cível e consumo", "Cobranças, responsabilidade civil, bloqueio de contas e relação com clientes."),
+    ("Tributário estratégico", "Análise da carga tributária e dos riscos fiscais da operação."),
+    ("Criminal", "Defesa e orientação quando a atividade da empresa chega à esfera penal."),
+]
+METODO = [
+    ("Diagnóstico", "Entendemos como a empresa opera, quem decide, quem recebe e onde estão os riscos."),
+    ("Plano de ação", "Os riscos entram em ordem de prioridade, com escopo, prazo e responsável definidos."),
+    ("Implementação", "Contratos, políticas, notificações e medidas judiciais saem do papel."),
+    ("Acompanhamento", "Monitoramos processos, revisamos contratos e apoiamos as decisões do mês."),
 ]
 
 
@@ -628,34 +653,75 @@ def lista():
     write("business-letter/index.html", html)
 
 
-SOBRE = """<p class="lead">Antes de falar de lei, eu entendo como o negócio funciona: quem vende, quem recebe, quem entrega e onde o risco aparece.</p>
-<p>Sou Vinicius de Oliveira, advogado formado pela PUC Minas e inscrito na OAB/MG sob o nº 219.408. Atendo empresas e operações digitais a partir de Belo Horizonte.</p>
-<p>Meu escritório também cresceu pela internet. Sei como é depender de anúncio e de plataforma para trabalhar. Por isso, a entrega aqui é direta: o que está em risco, o que fazer e em que ordem.</p>"""
+SOBRE = """<p class="cargo">Fundador e gestor de negócios</p>
+<p>Advogado formado pela PUC Minas e inscrito na OAB/MG sob o nº 219.408, Vinicius de Oliveira idealizou a VMO Advocacia para aproximar o jurídico da gestão das empresas.</p>
+<p>Coordena a estratégia dos casos e a relação com os clientes, com atenção especial a contratos, estrutura societária e operações digitais.</p>"""
+
+
+# Painel interativo: cada situação soma um ponto nas áreas indicadas; "passo" é a orientação mostrada.
+PAINEL_AREAS = ["Contratos", "Societário", "Trabalhista", "Cível e consumo", "Tributário"]
+PAINEL = [
+    ("Vende por marketplace ou recebe por gateway", [0, 3], "Leia as regras de retenção e bloqueio e guarde a prova de cada entrega."),
+    ("Tem sócio sem acordo por escrito", [1], "Registre participação, funções, retiradas e regra de saída."),
+    ("Contrata prestadores como PJ ou MEI", [2, 4], "Compare o contrato com a rotina real de trabalho."),
+    ("Usa contrato copiado da internet", [0, 3], "Revise objeto, prazo, rescisão, multa e responsabilidade."),
+    ("Tem parceria ou divisão de receita informal", [0, 1, 4], "Formalize quem entrega o quê, como se divide e quem paga os tributos."),
+    ("Recebe reclamações ou pedidos de reembolso", [3], "Separe por motivo e padronize a resposta e a política de reembolso."),
+    ("Recebeu notificação ou processo", [3], "Confira o prazo de resposta hoje e preserve os documentos."),
+    ("Cresceu e não revisou os impostos", [4], "Revise o regime tributário e as notas com a contabilidade."),
+]
+
+
+def painel():
+    itens = "".join(f'<label><input type="checkbox" value="{i}"><span>{t}</span></label>' for i, (t, _, _) in enumerate(PAINEL))
+    barras = "".join(f'<div class="br"><span>{a}</span><i><b></b></i><em>0</em></div>' for a in PAINEL_AREAS)
+    dados = json.dumps([[t, a, p] for t, a, p in PAINEL], ensure_ascii=False)
+    zap = f'<a class="btn p" id="pn-zap" href="https://wa.me/{WHATSAPP}" hidden>Levar este mapa ao WhatsApp</a>' if WHATSAPP else ""
+    return f"""<section class="faixa" id="mapa"><div class="intro"><h2>Mapa de atenção da empresa</h2><p class="dek">Marque o que acontece hoje na sua operação. O painel mostra as áreas envolvidas e por onde começar.</p></div>
+<div class="pn"><fieldset><legend>Hoje a empresa…</legend>{itens}</fieldset>
+<div class="tela" aria-live="polite"><p class="tot"><strong id="pn-n">0</strong> <span id="pn-t">situações marcadas</span></p>{barras}
+<h3>Por onde começar</h3><ol id="pn-l"><li>Marque ao menos uma situação ao lado.</li></ol>{zap}</div></div>
+<p class="notes">Ferramenta informativa. A contagem indica temas para verificar e não substitui a análise do caso. Nada do que você marca é gravado.</p></section>
+<script>
+(function(){{var D={dados},A={json.dumps(PAINEL_AREAS, ensure_ascii=False)},s=document.getElementById('mapa'),z=document.getElementById('pn-zap'),l=document.getElementById('pn-l');
+var M=A.map(function(_,k){{return D.filter(function(d){{return d[1].indexOf(k)>=0}}).length}});
+function r(){{var m=[].filter.call(s.querySelectorAll('input'),function(c){{return c.checked}}).map(function(c){{return D[c.value]}});
+document.getElementById('pn-n').textContent=m.length;document.getElementById('pn-t').textContent=m.length===1?'situação marcada':'situações marcadas';
+s.querySelectorAll('.br').forEach(function(b,k){{var n=m.filter(function(d){{return d[1].indexOf(k)>=0}}).length;b.querySelector('b').style.width=(n/Math.max.apply(null,M)*100)+'%';b.querySelector('em').textContent=n}});
+l.textContent='';(m.length?m.map(function(d){{return d[2]}}):['Marque ao menos uma situação ao lado.']).forEach(function(t){{var i=document.createElement('li');i.textContent=t;l.appendChild(i)}});
+if(z){{z.hidden=!m.length;z.href='https://wa.me/{WHATSAPP}?text='+encodeURIComponent('Olá. Fiz o mapa de atenção no site da VMO Advocacia.\\n'+m.map(function(d){{return '- '+d[0]}}).join('\\n'))}}}}
+s.addEventListener('change',r);r()}})();
+</script>"""
 
 
 def inicio():
     url = f"{BASE}/"
     title = f"{MARCA} | Advogado empresarial em Belo Horizonte"
-    desc = "Advocacia para empresas e operações digitais em Belo Horizonte/MG: bloqueio de saldo e de contas, contratos, sócios, trabalho, consumo e acompanhamento mensal."
+    desc = "Escritório de advocacia empresarial em Belo Horizonte/MG: contratos, operações digitais, societário, trabalhista, cível, consumo, tributário e criminal."
     ld = {"@context": "https://schema.org", "@graph": [ORG, PERSON,
           {"@type": "WebSite", "@id": f"{BASE}/#site", "name": MARCA, "url": url,
            "inLanguage": "pt-BR", "publisher": {"@id": f"{BASE}/#org"}}]}
     guias = "".join(f'<a href="{link("guias/" + g["slug"] + "/")}"><b>{g["titulo"]}</b><span>{g["resumo"]}</span><i>Ler o guia</i></a>' for g in GUIAS[:3])
     atua = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in ATUACAO)
+    metodo = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in METODO)
     cards = "".join(card(0, e, link("business-letter/" + e["slug"] + "/")) for e in EDICOES[:2])
     html = head(title, desc, url, 0, ULTIMA["og_imagem"], og_alt(ULTIMA), jsonld=ld) + topbar(0) + f"""
 <main class="wrap">
 <div class="hero"><div>
 <h1>Advocacia para empresas e operações digitais.</h1>
-<p class="lead">Contratos, sócios, equipe, clientes e meios de pagamento. Estruturo antes do problema e atuo quando ele já chegou.</p>
-<div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a><a class="btn" href="{link('guias/')}">Ver os guias</a></div>
-<p class="who">Vinicius de Oliveira · OAB/MG 219.408 · Belo Horizonte/MG</p>
+<p class="lead">A VMO Advocacia une visão jurídica e gestão para estruturar negócios, prevenir riscos e conduzir conflitos.</p>
+<div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a><a class="btn" href="#metodo">Conhecer o método</a></div>
+<p class="who">Belo Horizonte/MG · Responsável: Vinicius de Oliveira, OAB/MG 219.408</p>
 </div>
-<figure class="foto"><picture><source type="image/webp" srcset="assets/img/vinicius-abertura.webp"><img src="assets/img/vinicius-abertura.jpg" width="1200" height="1440" alt="Vinicius de Oliveira, de terno e óculos escuros, conversando e gesticulando com as mãos" fetchpriority="high"></picture></figure>
+<figure class="foto"><picture><source type="image/webp" srcset="assets/img/reuniao.webp"><img src="assets/img/reuniao.jpg" width="1400" height="1400" alt="Vinicius de Oliveira em reunião, sentado diante de uma janela com vista para a cidade" fetchpriority="high"></picture></figure>
 </div>
-<section class="faixa"><h2>Quando a operação trava</h2><div class="g3">{guias}</div></section>
-<section class="faixa lado"><h2>Onde eu atuo</h2><ul class="at">{atua}</ul></section>
-<section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1375" alt="Vinicius de Oliveira, de terno, sorrindo e acenando em uma escadaria" decoding="async"></picture></figure><div class="sobre"><h2>Sobre</h2>{SOBRE}</div></section>
+<section class="faixa" id="escritorio"><div class="intro"><h2>O escritório</h2><p class="lead">A VMO Advocacia atende empresas tradicionais e operações digitais. O trabalho começa pelo negócio: como ele vende, recebe, contrata e cresce. A partir daí, a estratégia jurídica passa a fazer parte da gestão.</p></div></section>
+<section class="faixa" id="atuacao"><h2>Áreas de atuação</h2><ul class="at a3">{atua}</ul>
+<div class="equipe"><h3>Equipe</h3><p>O escritório atua com advogados parceiros nas áreas cível, trabalhista, criminal e tributária estratégica. Cada demanda é conduzida por quem atua na matéria, sob a coordenação de Vinicius de Oliveira.</p></div></section>
+<section class="faixa" id="metodo"><h2>Método VMO</h2><ol class="met">{metodo}</ol></section>
+{painel()}
+<section class="faixa eu" id="sobre"><figure><picture><source type="image/webp" srcset="assets/img/vinicius-sobre.webp"><img src="assets/img/vinicius-sobre.jpg" width="1100" height="1375" alt="Vinicius de Oliveira, de terno, sorrindo e acenando em uma escadaria" decoding="async"></picture></figure><div class="sobre"><h2>Vinicius de Oliveira</h2>{SOBRE}</div></section>
+<section class="faixa"><h2>Guias para empresas</h2><div class="g3">{guias}</div></section>
 <section class="faixa"><h2>The Business Letter</h2><div class="g2">{cards}</div>
 <div class="acts"><a class="btn" href="{link('business-letter/')}">Todas as edições</a></div>{inscricao(0)}</section>
 <div class="faixa duas">{triagem("geral")}</div>
