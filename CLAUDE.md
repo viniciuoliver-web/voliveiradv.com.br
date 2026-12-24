@@ -4,7 +4,7 @@ Site da VMO Advocacia Empresarial (Vinicius de Oliveira, OAB/MG 219.408, Belo Ho
 O GitHub Pages publica a pasta `docs/` da branch `main` no domínio `voliveiradv.com.br`.
 Tudo em `docs/` é público. Os arquivos de origem ficam em `fonte/`.
 
-- Marca: "VMO" + quadradinho laranja + "Advocacia". Abertura do início sem foto, só com a fachada branca em curva (`fonte/ferramentas/fachada.py`): tom sóbrio, sem azul-céu nem grade de janelas. Fotos ficam em "O escritório" e na apresentação do fundador.
+- Marca: "VMO" + quadradinho laranja + "Advocacia". Abertura do início sem foto, só com a galeria de colunas brancas (render de `fonte/ferramentas/galeria.c`, tratado por `galeria.py`): tom sóbrio, sem azul-céu, grade de janelas nem curva abstrata. A linguagem é reta: colunas, quadradinho laranja e faixa azul-marinho no Método, que conversa com o rodapé. Fotos ficam em "O escritório" e na apresentação do fundador.
 
 ## Marca e padrão visual
 - A marca é **VMO Advocacia** (decisão do dono, dez/2026). O domínio usa "voliveiradv".
