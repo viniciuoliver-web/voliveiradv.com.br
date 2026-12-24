@@ -208,18 +208,17 @@ h1,h2,h3,.lst b,.brand{color:var(--azul)}
 article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 .pull{border-left-color:var(--lar)}
 .foot{border:0;background:#071426}.foot .wrap{padding-top:34px;padding-bottom:38px;font-size:15px;color:#c9d1dc}.foot a{color:#fff}.foot a:hover{color:#ff8a55}
-.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,4.5vw,68px);align-items:center;padding:clamp(28px,5.4vw,84px) 0 clamp(44px,6.5vw,104px)}
-.hero h1{font-size:clamp(38px,4.5vw,62px);line-height:1.03}
-.hero .lead{max-width:33em;color:var(--mut)}
+.hero{display:flex;align-items:center;min-height:min(78vh,760px);padding:clamp(56px,8vw,120px) 0}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1.02;max-width:10.5em}
+.hero .lead{max-width:27em;color:var(--mut)}
 .hero .who{margin-top:26px}
 .hero{position:relative}
 .hero>*{position:relative}
-.ceu{position:absolute!important;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:linear-gradient(to bottom,transparent 72%,var(--bg)),linear-gradient(100deg,var(--bg) 22%,light-dark(#dfe9f5,#0c1b30) 48%,light-dark(#a9c3e2,#12294a) 78%,light-dark(#7f9fc8,#1a3a66))}
-.ceu::after{content:"";position:absolute;inset:0;background:url("{F}/assets/img/predios.svg") right bottom/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 24%,#000 58%),linear-gradient(to bottom,#000 70%,transparent 98%);mask-image:linear-gradient(90deg,transparent 24%,#000 58%),linear-gradient(to bottom,#000 70%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect}
-:root[data-theme=dark] .ceu::after{opacity:.2}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ceu::after{opacity:.2}}
+.ceu{position:absolute!important;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);overflow:hidden}
+.ceu::after{content:"";position:absolute;inset:0;background:url("{F}/assets/img/fachada.webp") 100% 40%/cover no-repeat;-webkit-mask-image:linear-gradient(97deg,transparent 45%,rgb(0 0 0/.42) 64%,#000 88%);mask-image:linear-gradient(97deg,transparent 45%,rgb(0 0 0/.42) 64%,#000 88%)}
+:root[data-theme=dark] .ceu::after{filter:brightness(.34)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ceu::after{filter:brightness(.34)}}
 .hero+.faixa{border-top:0}
-.foto{margin:0}
-.foto img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 0;border-radius:4px;border:8px solid rgb(255 255 255/.72);box-shadow:0 34px 70px -28px rgb(7 20 38/.55)}
+.esc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,92px);align-items:center}.esc>*{margin:0}.esc h2{margin-bottom:22px}.esc .lead{margin:0;color:var(--azul);font-size:clamp(19px,1.9vw,24px);line-height:1.5}.esc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 .faixa{border-top:1px solid var(--rule);padding:clamp(40px,5.5vw,76px) 0;margin:0}
 .faixa>h2{margin-bottom:32px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px}
@@ -263,7 +262,7 @@ article ol>li::marker,article ul>li::marker{color:var(--larx);font-weight:700}
 @media(min-width:1000px){.guia{display:grid;grid-template-columns:240px minmax(0,720px);gap:0 72px;justify-content:center;align-items:start}.guia .toc{position:sticky;top:28px;margin-top:64px}}
 .toc p{font-weight:700;color:var(--azul);margin:0 0 10px}.toc a{display:block;font-size:15px;line-height:1.4;color:var(--mut);text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}.toc a:hover{color:var(--larx);border-left-color:var(--lar)}
 @media(max-width:999px){.toc{display:none}}
-@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.intro,.equipe{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.foto{max-width:520px}.ceu{background:linear-gradient(to bottom,var(--bg) 34%,light-dark(#cfdef0,#10233f) 66%,light-dark(#a9c3e2,#16305a) 84%,var(--bg))}.ceu::after{-webkit-mask-image:linear-gradient(to bottom,transparent 30%,#000 62%,#000 82%,transparent 98%);mask-image:linear-gradient(to bottom,transparent 30%,#000 62%,#000 82%,transparent 98%)}}
+@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.intro,.equipe{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.lado,.duas .sub,.g2,.eu{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr);gap:26px}.esc{grid-template-columns:minmax(0,1fr)}.hero{align-items:flex-start;min-height:0;padding:44px 0 250px}.ceu::after{background-size:auto 88%;background-position:62% 100%;-webkit-mask-image:linear-gradient(to bottom,transparent 64%,#000 88%);mask-image:linear-gradient(to bottom,transparent 64%,#000 88%)}}
 @media(max-width:600px){.top .wrap{padding-top:14px;padding-bottom:8px;gap:0 16px}.nav{width:100%;justify-content:space-between;gap:10px}.nav a{font-size:15px}.nav a.ct{background:none;color:var(--larx);padding:12px 0}.brand span{display:inline}.at,.duas .subf{grid-template-columns:minmax(0,1fr)}.a3,.met{grid-template-columns:minmax(0,1fr)}.at{gap:22px}.met{gap:26px}.eu img{max-width:300px}}
 """
 
@@ -718,9 +717,9 @@ def inicio():
 <div class="acts"><a class="btn p" href="#contato">Falar com o escritório</a><a class="btn" href="#metodo">Conhecer o método</a></div>
 <p class="who">Belo Horizonte/MG · Responsável: Vinicius de Oliveira, OAB/MG 219.408</p>
 </div>
-<figure class="foto"><picture><source type="image/webp" srcset="assets/img/reuniao.webp"><img src="assets/img/reuniao.jpg" width="1400" height="1400" alt="Vinicius de Oliveira em reunião, sentado diante de uma janela com vista para a cidade" fetchpriority="high"></picture></figure>
 </div>
-<section class="faixa" id="escritorio"><div class="intro"><h2>O escritório</h2><p class="lead">A VMO Advocacia atende empresas tradicionais e operações digitais. O trabalho começa pelo negócio: como ele vende, recebe, contrata e cresce. A partir daí, a estratégia jurídica passa a fazer parte da gestão.</p></div></section>
+<section class="faixa esc" id="escritorio"><div><h2>O escritório</h2><p class="lead">A VMO Advocacia atende empresas tradicionais e operações digitais. O trabalho começa pelo negócio: como ele vende, recebe, contrata e cresce. A partir daí, a estratégia jurídica passa a fazer parte da gestão.</p></div>
+<figure><picture><source type="image/webp" srcset="assets/img/reuniao.webp"><img src="assets/img/reuniao.jpg" width="1400" height="1400" alt="Vinicius de Oliveira em reunião, sentado diante de uma janela com vista para a cidade" decoding="async"></picture></figure></section>
 <section class="faixa" id="atuacao"><h2>Áreas de atuação</h2><ul class="at a3">{atua}</ul>
 <div class="equipe"><h3>Equipe</h3><p>O escritório atua com advogados parceiros nas áreas cível, trabalhista, criminal e tributária estratégica. Cada demanda é conduzida por quem atua na matéria, sob a coordenação de Vinicius de Oliveira.</p></div></section>
 <section class="faixa" id="metodo"><h2>Método VMO</h2><ol class="met">{metodo}</ol></section>
