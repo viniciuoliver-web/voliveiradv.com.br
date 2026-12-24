@@ -6,7 +6,7 @@ Tudo em `docs/` é público. Os arquivos de origem ficam em `fonte/`.
 
 ## Marca e padrão visual
 - A marca é **VMO Advocacia** (decisão do dono, dez/2026). O domínio usa "voliveiradv".
-- Fundo branco e fotos em preto e branco; azul-marinho #071426 nos títulos e no rodapé; laranja #E65A1E nos detalhes (#C94717 em botões e links). Sem rótulo miúdo em caixa alta. Fonte Inter (auto-hospedada em `docs/assets/fonts`). Nada de serifa nem de fundo bege.
+- Fundo branco e fotos em preto e branco, menos a da abertura, que é colorida (pedido do dono); azul-marinho #071426 nos títulos e no rodapé; laranja #E65A1E nos detalhes (#C94717 em botões e links). Sem rótulo miúdo em caixa alta. Fonte Inter (auto-hospedada em `docs/assets/fonts`). Nada de serifa nem de fundo bege.
 - Fotos em preto e branco. Nenhuma imagem com marca de terceiros visível.
 - O CSS está em `fonte/build.py` (constante `CSS`). Mudou o CSS, regenere todas as páginas.
 
